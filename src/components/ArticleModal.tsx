@@ -34,7 +34,7 @@ export function ArticleModal({ post, lang, onClose }: ArticleModalProps) {
             <div className="post-meta-line">
               <span className="post-date">{post.date}</span>
               <span className="post-kind">{siteData.ui.kindLabel[post.kind][lang]}</span>
-              <span className="post-readtime">{post.readingTime[lang]}</span>
+              <span className="post-readtime">{post.source}</span>
             </div>
             <h3 id="modal-article-title" className="modal-title">
               {post.title[lang]}

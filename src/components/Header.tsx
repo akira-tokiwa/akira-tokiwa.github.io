@@ -12,6 +12,7 @@ export function Header({ lang, onChangeLang }: HeaderProps) {
 
   const navItems = [
     { href: '#about', label: siteData.nav.about[lang] },
+    { href: '#publications', label: siteData.nav.publications[lang] },
     { href: '#projects', label: siteData.nav.projects[lang] },
     { href: '#writing', label: siteData.nav.writing[lang] },
     { href: '#links', label: siteData.nav.links[lang] },
@@ -22,7 +23,9 @@ export function Header({ lang, onChangeLang }: HeaderProps) {
       <div className="container header-inner">
         <a href="#top" className="brand" onClick={() => setMenuOpen(false)}>
           <span className="brand-mark">{siteData.profile.monogram}</span>
-          <span className="brand-name">{siteData.profile.name}</span>
+          <span className="brand-name">
+            {lang === 'ja' ? siteData.profile.nameJa : siteData.profile.nameEn}
+          </span>
         </a>
 
         <nav className="nav-desktop" aria-label="Primary">

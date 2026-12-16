@@ -17,7 +17,20 @@ export interface SkillGroup {
   items: string[]
 }
 
-export type ProjectCategory = 'web' | 'tool' | 'experiment'
+export type PublicationField = 'robotics' | 'astrophysics'
+
+export interface PublicationItem {
+  id: string
+  year: string
+  field: PublicationField
+  role: 'first' | 'coauthor'
+  venue: string
+  title: BilingualText
+  note?: BilingualText
+  url?: string
+}
+
+export type ProjectCategory = 'robotics' | 'astrophysics' | 'web'
 
 export interface ProjectItem {
   id: string
@@ -28,18 +41,17 @@ export interface ProjectItem {
   tags: string[]
   repoUrl?: string
   liveUrl?: string
-  featured?: boolean
 }
 
-export type PostKind = 'article' | 'note' | 'update'
+export type PostKind = 'blog' | 'zenn' | 'note'
 
 export interface PostItem {
   id: string
   date: string
   kind: PostKind
+  source: string
   title: BilingualText
   summary: BilingualText
-  readingTime: BilingualText
   externalUrl?: string
   body: {
     ja: string[]
@@ -48,7 +60,7 @@ export interface PostItem {
 }
 
 export interface SocialLink {
-  id: 'github' | 'x' | 'zenn' | 'note' | 'linkedin' | 'email'
+  id: 'github' | 'x' | 'zenn' | 'linkedin' | 'orcid' | 'scholar'
   label: string
   handle: string
   description: BilingualText
@@ -57,82 +69,98 @@ export interface SocialLink {
 
 export const siteData = {
   profile: {
-    name: 'Akira Tokiwa',
+    nameEn: 'Akira Tokiwa',
+    nameJa: '常盤 晟',
     monogram: 'AT',
-    handle: '@akira-tokiwa',
+    handle: '@atokiwa-tech',
     email: 'tokiwakiraft@gmail.com',
+    orcid: '0000-0002-1116-249X',
     location: {
-      ja: 'Japan',
-      en: 'Japan',
+      ja: 'Tokyo, Japan',
+      en: 'Tokyo, Japan',
     },
     status: {
-      ja: '個人ポータル・ポートフォリオ',
-      en: 'Personal Portal & Portfolio',
+      ja: 'GMO AIR エンジニア · 理学博士（物理学）',
+      en: 'GMO AIR Engineer · Ph.D. in Physics',
     },
     role: {
-      ja: 'Software Engineer / Creator',
-      en: 'Software Engineer / Creator',
+      ja: 'Robotics & Physical AI Engineer / Ph.D. in Physics',
+      en: 'Robotics & Physical AI Engineer / Ph.D. in Physics',
     },
     tagline: {
-      ja: 'シンプルで心地よいソフトウェアと、日々の学びをまとめる場所。',
-      en: 'Building calm, thoughtful software and sharing what I learn along the way.',
+      ja: 'ヒューマノイドロボット（Unitree G1）の全身制御・強化学習・VLAモデル・loco-manipulation を研究開発しています。前職（大学院）では東京大学 / Kavli IPMU にて計算宇宙物理学を専攻。',
+      en: 'Researching and engineering whole-body control, reinforcement learning, Vision-Language-Action (VLA) models, and loco-manipulation for humanoid robots (Unitree G1). Ph.D. in Computational Astrophysics (UTokyo / Kavli IPMU).',
     },
     bio: {
       ja: [
-        'Akira Tokiwa の個人ポータルサイトです。Web アプリケーション開発や小さなツール作り、技術的なメモや制作物をここにまとめています。',
-        'このプロフィール文や経歴・制作物・記事は src/data/siteData.ts を編集するだけで簡単に更新できます。まずはテンプレートとして公開し、日々の活動に合わせて育てていく構成にしています。',
+        '常盤 晟（ときわ あきら）。GMOインターネットグループ株式会社 グループ研究開発部門（GMO AIR）のエンジニアとして、ヒューマノイドロボット（特に Unitree G1）の全身制御、強化学習、VLA（Vision-Language-Action）モデル、loco-manipulation の研究開発に取り組んでいます。',
+        '2020年4月から2025年3月まで、東京大学大学院 理学系研究科 物理学専攻およびカブリ数物連携宇宙研究機構（Kavli IPMU / データ駆動型発見センター CD3）に在籍し、理論・計算宇宙物理学（弱重力レンズ効果や銀河系ハロー構造・固有運動解析）で理学博士を取得しました。',
+        '物理学・大規模シミュレーション・データ解析で培った数理的基盤を活かし、実世界で自然に動く Physical AI の実現と技術発信を行っています。',
       ],
       en: [
-        "Welcome to Akira Tokiwa's personal portal — a quiet home for my web applications, small tools, technical notes, and ongoing experiments.",
-        'Everything on this page — bio, timeline, projects, articles, and links — is driven by src/data/siteData.ts so it can be updated effortlessly as my work evolves.',
+        'Akira Tokiwa is a Robotics & AI Engineer at GMO Internet Group, Inc. (Group R&D / GMO AIR), focusing on whole-body control, reinforcement learning, Vision-Language-Action (VLA) models, and loco-manipulation for humanoid robots, particularly the Unitree G1.',
+        'From April 2020 to March 2025, he was a graduate researcher at the Department of Physics, The University of Tokyo, and the Kavli Institute for the Physics and Mathematics of the Universe (Kavli IPMU, including the Center for Data-Driven Discovery), where he earned his Ph.D. in Physics working on computational astrophysics and weak gravitational lensing.',
+        'Combining a background in theoretical physics, large-scale simulations, and data-driven modeling, he builds and writes about Physical AI systems that operate reliably in the real world.',
       ],
     },
   },
 
   nav: {
     about: { ja: 'プロフィール', en: 'About' },
-    projects: { ja: '制作物', en: 'Projects' },
-    writing: { ja: '記事・メモ', en: 'Writing' },
+    publications: { ja: '論文・発表', en: 'Research' },
+    projects: { ja: 'リポジトリ', en: 'Projects' },
+    writing: { ja: '技術記事', en: 'Writing' },
     links: { ja: 'リンク', en: 'Links' },
   },
 
   ui: {
-    viewProjects: { ja: '制作物を見る', en: 'View Projects' },
-    contactLinks: { ja: 'リンク・連絡先', en: 'Links & Contact' },
+    viewResearch: { ja: '論文・発表を見る', en: 'Publications & Talks' },
+    contactLinks: { ja: 'リンク・アカウント', en: 'Links & Profiles' },
     aboutHeading: { ja: 'プロフィール', en: 'About' },
-    aboutSub: { ja: '自己紹介・経歴・スキル', en: 'Background, experience & skills' },
-    careerHeading: { ja: '経歴・歩み', en: 'Timeline' },
-    skillsHeading: { ja: 'スキル・関心領域', en: 'Skills & Focus' },
-    projectsHeading: { ja: '制作物・プロジェクト', en: 'Projects' },
+    aboutSub: { ja: '略歴・専門領域・スキル', en: 'Background, career & research focus' },
+    careerHeading: { ja: '経歴・学歴', en: 'Career & Education' },
+    skillsHeading: { ja: '専門領域・技術スタック', en: 'Domains & Stack' },
+    pubHeading: { ja: '論文・学会発表', en: 'Publications & Talks' },
+    pubSub: {
+      ja: 'ロボティクス / Physical AI および天文学・宇宙物理学の主要業績',
+      en: 'Selected papers and conference presentations in Robotics / AI & Astrophysics',
+    },
+    pubAll: { ja: 'すべて', en: 'All' },
+    pubRobotics: { ja: 'ロボティクス / AI', en: 'Robotics / AI' },
+    pubAstro: { ja: '宇宙物理学', en: 'Astrophysics' },
+    firstAuthor: { ja: '筆頭著者', en: 'First Author' },
+    coAuthor: { ja: '共著', en: 'Co-author' },
+    projectsHeading: { ja: '公開リポジトリ・コード', en: 'Open-Source & Code' },
     projectsSub: {
-      ja: '個人開発アプリ・ツール・実験的な取り組み',
-      en: 'Selected apps, tools, and experiments',
+      ja: 'GitHub (@atokiwa-tech) で公開している研究コード・論文ソースなど',
+      en: 'Public research code, analysis pipelines, and repositories on GitHub',
     },
     filterAll: { ja: 'すべて', en: 'All' },
-    filterWeb: { ja: 'Webアプリ', en: 'Web App' },
-    filterTool: { ja: 'ツール / OSS', en: 'Tool / OSS' },
-    filterExperiment: { ja: '実験', en: 'Experiment' },
-    sourceCode: { ja: 'GitHub', en: 'Source' },
-    liveDemo: { ja: '公開サイト', en: 'Visit' },
-    writingHeading: { ja: '記事・お知らせ', en: 'Writing & Notes' },
+    filterRobotics: { ja: 'ロボティクス / AI', en: 'Robotics / AI' },
+    filterAstro: { ja: '宇宙物理学', en: 'Astrophysics' },
+    filterWeb: { ja: 'Web / その他', en: 'Web / Portal' },
+    sourceCode: { ja: 'GitHub', en: 'Repository' },
+    liveDemo: { ja: 'サイトを見る', en: 'Visit' },
+    writingHeading: { ja: '技術記事・ブログ', en: 'Writing & Tech Blog' },
     writingSub: {
-      ja: '技術メモ、リリースノート、日々の記録',
-      en: 'Technical notes, release logs, and thoughts',
+      ja: 'GMO AIR 公式ブログ・Zenn での発信まとめ',
+      en: 'Technical articles on GMO AIR Official Blog and Zenn',
     },
-    readMore: { ja: '読む', en: 'Read' },
+    readMore: { ja: '詳細を見る', en: 'Details' },
+    openExternal: { ja: '外部で読む', en: 'Open' },
     close: { ja: '閉じる', en: 'Close' },
-    linksHeading: { ja: 'リンク・SNS', en: 'Links & Connect' },
+    linksHeading: { ja: '公開アカウント・リンク', en: 'Links & Accounts' },
     linksSub: {
-      ja: '各プラットフォームでの活動やお問い合わせ先',
-      en: 'Where to find me across the web',
+      ja: 'GitHub / X / Zenn / LinkedIn / ORCID / Google Scholar',
+      en: 'Profiles across code, writing, and academic platforms',
     },
     copyEmail: { ja: 'メールをコピー', en: 'Copy Email' },
     copied: { ja: 'コピーしました', en: 'Copied!' },
     backToTop: { ja: 'トップへ戻る', en: 'Back to top' },
     kindLabel: {
-      article: { ja: '記事', en: 'Article' },
-      note: { ja: 'メモ', en: 'Note' },
-      update: { ja: 'お知らせ', en: 'Update' },
+      blog: { ja: 'GMO AIR Blog', en: 'GMO AIR Blog' },
+      zenn: { ja: 'Zenn', en: 'Zenn' },
+      note: { ja: 'Note', en: 'Note' },
     },
   },
 
@@ -140,151 +168,277 @@ export const siteData = {
     {
       period: '2025 — Present',
       role: {
-        ja: '個人開発・技術発信',
-        en: 'Independent Builder & Writer',
+        ja: 'GMO AIR エンジニア（グループ研究開発部門）',
+        en: 'Robotics & AI Engineer (Group R&D / GMO AIR)',
       },
       organization: {
-        ja: 'Personal Projects',
-        en: 'Personal Projects',
+        ja: 'GMOインターネットグループ株式会社',
+        en: 'GMO Internet Group, Inc.',
       },
       summary: {
-        ja: 'TypeScript / React を中心に、日常を少し便利にする Web アプリや自動化ツールの設計・開発を行う。',
-        en: 'Designing and shipping lightweight web apps and developer utilities with TypeScript and React.',
+        ja: 'ヒューマノイドロボット（Unitree G1 等）の全身制御、強化学習、VLA モデル、loco-manipulation の研究開発および技術発信を担当。',
+        en: 'Research & development on humanoid whole-body control (Unitree G1), reinforcement learning, VLA models, and loco-manipulation.',
       },
     },
     {
-      period: '2022 — 2025',
+      period: '2020.04 — 2025.03',
       role: {
-        ja: 'ソフトウェア開発（サンプル経歴）',
-        en: 'Software Engineering (Sample)',
+        ja: '大学院学生 / 理学博士（物理学）取得',
+        en: 'Ph.D. in Physics (Graduate Researcher)',
       },
       organization: {
-        ja: 'Your Organization / Team',
-        en: 'Your Organization / Team',
+        ja: '東京大学大学院 理学系研究科 物理学専攻 / Kavli IPMU（CD3）',
+        en: 'The University of Tokyo / Kavli IPMU (Center for Data-Driven Discovery)',
       },
       summary: {
-        ja: 'フロントエンドからバックエンド・インフラまで幅広く関わり、プロダクト改善と開発体験の向上に取り組む。',
-        en: 'Worked across frontend, backend, and infrastructure to improve product quality and developer experience.',
+        ja: '理論物理学・計算宇宙物理学を専攻。すばる望遠鏡 HSC データによる矮小楕円銀河の固有運動解析や、弱重力レンズ観測における大規模シミュレーション・超サンプル共分散（SSC）の研究に従事。',
+        en: 'Conducted research in theoretical & computational astrophysics, including Subaru HSC proper motion studies and weak lensing super-sample covariance simulations.',
       },
     },
   ] satisfies TimelineItem[],
 
   skills: [
     {
-      category: { ja: '言語', en: 'Languages' },
-      items: ['TypeScript', 'JavaScript', 'Python', 'HTML / CSS'],
+      category: { ja: 'ロボティクス・Physical AI', en: 'Robotics & Physical AI' },
+      items: [
+        'Humanoid Whole-Body Control',
+        'Unitree G1',
+        'Reinforcement Learning',
+        'VLA Models',
+        'Loco-Manipulation',
+        'Motion Generation (Kimodo / SMP)',
+      ],
     },
     {
-      category: { ja: 'フレームワーク・UI', en: 'Frameworks & UI' },
-      items: ['React', 'Vite', 'Next.js', 'Node.js'],
+      category: { ja: '宇宙物理学・科学計算', en: 'Astrophysics & Scientific Computing' },
+      items: [
+        'Weak Gravitational Lensing',
+        'Super-Sample Covariance (SSC)',
+        'Subaru HSC Data Analysis',
+        'Statistical Modeling',
+        'Large-Scale Simulations',
+      ],
     },
     {
-      category: { ja: 'ツール・インフラ', en: 'Tools & Cloud' },
-      items: ['Git / GitHub', 'GitHub Actions', 'Docker', 'REST / GraphQL'],
+      category: { ja: '開発言語・ツール', en: 'Languages & Tools' },
+      items: ['Python', 'Jupyter', 'PyTorch', 'TypeScript', 'TeX / LaTeX', 'Git / GitHub'],
     },
   ] satisfies SkillGroup[],
 
+  publications: [
+    {
+      id: 'jsai-2026',
+      year: '2026',
+      field: 'robotics',
+      role: 'first',
+      venue: 'JSAI 2026（2026年度 人工知能学会全国大会）',
+      title: {
+        ja: '固定カメラ・手先カメラの配置がロボットのタスク成功率に与える影響の定量的評価（「基盤モデル時代におけるPhysical AI」セッション等）',
+        en: 'Quantitative Evaluation of Fixed and Wrist-Mounted Camera Placement on Robot Task Success Rate (Physical AI Session, JSAI 2026)',
+      },
+      note: {
+        ja: '筆頭著者として発表。基盤モデル時代の Physical AI における視覚観測設計の重要性を定量検証。',
+        en: 'First-author presentation investigating how camera placement impacts manipulation task success in Physical AI.',
+      },
+    },
+    {
+      id: 'rsj-2026',
+      year: '2026',
+      field: 'robotics',
+      role: 'coauthor',
+      venue: 'RSJ 2026（日本ロボット学会）関連',
+      title: {
+        ja: '歩容プランナの足場判定を考慮した四足歩行ロボット前方深度カメラの配置',
+        en: 'Front Depth Camera Placement for Quadruped Robots Considering Foothold Evaluation in Gait Planners',
+      },
+      note: {
+        ja: '共著者として発表。',
+        en: 'Co-authored presentation on quadruped perception and foothold planning.',
+      },
+    },
+    {
+      id: 'jcap-2026',
+      year: '2026',
+      field: 'astrophysics',
+      role: 'first',
+      venue: 'JCAP (2026) / arXiv:2511.20423',
+      title: {
+        ja: 'Impact of simulation box size for weak lensing: replication and super-sample effects',
+        en: 'Impact of simulation box size for weak lensing: replication and super-sample effects',
+      },
+      note: {
+        ja: '弱重力レンズ解析におけるシミュレーションボックスサイズ・複製効果・超サンプル効果（SSC）の影響を検証（2025年11月公開）。',
+        en: 'Examines finite simulation box-size, box replication, and super-sample covariance effects in weak lensing analyses (arXiv Nov 2025).',
+      },
+      url: 'https://arxiv.org/abs/2511.20423',
+    },
+    {
+      id: 'pasj-2024',
+      year: '2024',
+      field: 'astrophysics',
+      role: 'coauthor',
+      venue: 'PASJ (2024) / Proc. IAU (2023)',
+      title: {
+        ja: 'The Milky Way tomography with Subaru Hyper Suprime-Cam. I. Halo substructures',
+        en: 'The Milky Way tomography with Subaru Hyper Suprime-Cam. I. Halo substructures',
+      },
+    },
+    {
+      id: 'mnras-2024-wd',
+      year: '2024',
+      field: 'astrophysics',
+      role: 'coauthor',
+      venue: 'MNRAS (2024)',
+      title: {
+        ja: 'Exploring faint white dwarfs and the luminosity function with Subaru HSC and SDSS in Stripe 82',
+        en: 'Exploring faint white dwarfs and the luminosity function with Subaru HSC and SDSS in Stripe 82',
+      },
+    },
+    {
+      id: 'mnras-2023-sextans',
+      year: '2023',
+      field: 'astrophysics',
+      role: 'first',
+      venue: 'MNRAS (2023)',
+      title: {
+        ja: 'Study of structural parameters and systemic proper motion of Sextans dwarf spheroidal galaxy with Subaru Hyper Suprime-Cam data',
+        en: 'Study of structural parameters and systemic proper motion of Sextans dwarf spheroidal galaxy with Subaru Hyper Suprime-Cam data',
+      },
+      note: {
+        ja: 'すばる望遠鏡 Hyper Suprime-Cam データを用いたろくぶんぎ座矮小楕円銀河の構造パラメータおよび固有運動の研究。',
+        en: 'First-author study measuring structural parameters and systemic proper motion of the Sextans dSph using Subaru HSC.',
+      },
+    },
+  ] as PublicationItem[],
+
   projects: [
+    {
+      id: 'lensing-ssc',
+      year: '2025',
+      category: 'astrophysics',
+      title: {
+        ja: 'LensingSSC / LensingSSC_analysis',
+        en: 'LensingSSC / LensingSSC_analysis',
+      },
+      description: {
+        ja: '弱重力レンズシミュレーションにおけるボックスサイズ・複製・超サンプル共分散（SSC）の影響を解析する研究用コードおよびノートブック群（JCAP 2026 / arXiv:2511.20423 関連）。',
+        en: 'Research code and Jupyter notebooks analyzing simulation box-size, replication, and super-sample covariance effects for weak lensing (JCAP 2026).',
+      },
+      tags: ['Jupyter Notebook', 'Python', 'Weak Lensing', 'Cosmology'],
+      repoUrl: 'https://github.com/atokiwa-tech/LensingSSC',
+    },
+    {
+      id: 'hsc-sextans-pm',
+      year: '2023',
+      category: 'astrophysics',
+      title: {
+        ja: 'HSCSextansPMMeasurement',
+        en: 'HSCSextansPMMeasurement',
+      },
+      description: {
+        ja: 'すばる望遠鏡 HSC データを用いてろくぶんぎ座矮小楕円銀河の構造パラメータおよび系統的固有運動を推定する Python 解析パイプライン（MNRAS 2023 関連）。',
+        en: 'Python pipeline for measuring structural parameters and systemic proper motion of the Sextans dwarf spheroidal galaxy with Subaru HSC data.',
+      },
+      tags: ['Python', 'Subaru HSC', 'Astrometry'],
+      repoUrl: 'https://github.com/atokiwa-tech/HSCSextansPMMeasurement',
+    },
+    {
+      id: 'phd-thesis',
+      year: '2025',
+      category: 'astrophysics',
+      title: {
+        ja: 'PhDThesis',
+        en: 'PhDThesis',
+      },
+      description: {
+        ja: '東京大学大学院 理学系研究科 物理学専攻 / Kavli IPMU における博士論文（理学博士）の LaTeX ソースリポジトリ。',
+        en: 'LaTeX source repository for my Ph.D. dissertation in Physics at The University of Tokyo / Kavli IPMU.',
+      },
+      tags: ['TeX', 'LaTeX', 'Ph.D. Dissertation'],
+      repoUrl: 'https://github.com/atokiwa-tech/PhDThesis',
+    },
     {
       id: 'personal-portal',
       year: '2026',
       category: 'web',
-      featured: true,
       title: {
-        ja: 'akira-tokiwa.github.io',
-        en: 'akira-tokiwa.github.io',
+        ja: 'Personal Portal (GitHub Pages)',
+        en: 'Personal Portal (GitHub Pages)',
       },
       description: {
-        ja: '現在ご覧いただいている個人ポータルサイト。Vite + React + TypeScript で構築し、日英切り替えと GitHub Actions による自動デプロイに対応。',
-        en: 'This personal portal site. Built with Vite, React, and TypeScript featuring bilingual JA/EN switching and automated GitHub Pages deployment.',
+        ja: '現在ご覧いただいている個人ポータルサイト。Vite + React + TypeScript で構築し、日英切り替えと GitHub Actions 自動デプロイに対応。',
+        en: 'This bilingual personal portal site built with Vite, React, and TypeScript with automated GitHub Pages deployment.',
       },
       tags: ['React', 'TypeScript', 'Vite', 'GitHub Pages'],
-      repoUrl: 'https://github.com/akira-tokiwa/akira-tokiwa.github.io',
-      liveUrl: 'https://akira-tokiwa.github.io/',
+      repoUrl: 'https://github.com/atokiwa-tech',
     },
-    {
-      id: 'sample-tool',
-      year: '2026',
-      category: 'tool',
-      title: {
-        ja: 'Minimal Workflow CLI（サンプル）',
-        en: 'Minimal Workflow CLI (Sample)',
-      },
-      description: {
-        ja: '日々の定型タスクやメモ整理をターミナルから素早く行うための軽量 CLI ツール。ここにご自身の制作物を差し替えてください。',
-        en: 'A lightweight command-line utility for streamlining daily workflows and notes. Replace this entry with your own project.',
-      },
-      tags: ['TypeScript', 'Node.js', 'CLI'],
-      repoUrl: 'https://github.com/akira-tokiwa',
-    },
-    {
-      id: 'sample-experiment',
-      year: '2025',
-      category: 'experiment',
-      title: {
-        ja: 'Interactive UI Sandbox（サンプル）',
-        en: 'Interactive UI Sandbox (Sample)',
-      },
-      description: {
-        ja: 'マイクロインタラクションやタイポグラフィ、アクセシビリティを検証するための小さな実験集。',
-        en: 'A collection of small prototypes exploring micro-interactions, typography, and accessible interface patterns.',
-      },
-      tags: ['React', 'CSS', 'Design'],
-      repoUrl: 'https://github.com/akira-tokiwa',
-    },
-  ] satisfies ProjectItem[],
+  ] as ProjectItem[],
 
   posts: [
     {
-      id: 'portal-launch',
-      date: '2026-12-17',
-      kind: 'update',
+      id: 'gmo-air-kimodo',
+      date: '2026-12',
+      kind: 'blog',
+      source: 'GMO AIR 公式ブログ',
       title: {
-        ja: 'GitHub Pages で個人ポータルサイトを公開しました',
-        en: 'Launched my personal portal on GitHub Pages',
+        ja: '文章からロボットの動きを作るAI『Kimodo』。きれいに仕上げる',
+        en: 'Generating Clean Robot Motions from Text with "Kimodo"',
       },
       summary: {
-        ja: 'プロフィール・制作物・記事・各種リンクをひとつにまとめる拠点として、Vite + React + TypeScript で個人サイトを構築しました。',
-        en: 'Built a new personal home with Vite, React, and TypeScript to gather my profile, projects, writings, and social links in one place.',
+        ja: 'テキストからロボット動作を生成する AI「Kimodo」について、入門から自然なモーションに仕上げるための実践テクニックまでを解説（元記事「Kimodo入門」「Kimodoで綺麗なモーションを作ろう」の筆者）。',
+        en: 'Technical deep-dive on generating and refining natural robot motions from text prompts using Kimodo (author of the original Kimodo intro and motion refinement posts).',
       },
-      readingTime: { ja: '2分で読了', en: '2 min read' },
       body: {
         ja: [
-          '自分の活動や制作物、発信している外部リンクをひと目でたどれる場所として、GitHub Pages 上に個人ポータルサイトを立ち上げました。',
-          'デザインは余白と読みやすさを重視したモダン・ミニマルな白基調にし、日本語と英語をワンクリックで切り替えられるようにしています。',
-          '記事や制作物の追加は src/data/siteData.ts を更新して main ブランチへ push するだけで、GitHub Actions が自動的にビルド・公開まで行ってくれます。これから少しずつコンテンツを増やしていく予定です。',
+          'GMO AIR 公式ブログにて、テキスト指示からロボットの動きを生成する AI「Kimodo」の活用と、より自然できれいなモーションに仕上げるための知見を紹介しています。',
+          '元記事である「Kimodo入門」「Kimodoで綺麗なモーションを作ろう」をもとに、ヒューマノイドロボット制御の実践観点からポイントをまとめています。',
         ],
         en: [
-          'I set up this personal portal on GitHub Pages as a single starting point for my work, notes, and profiles across the web.',
-          'The layout embraces a calm, minimal white aesthetic with comfortable typography and instant Japanese / English switching.',
-          'Updating content is as simple as editing src/data/siteData.ts and pushing to main — GitHub Actions handles the build and deployment automatically.',
+          'Published on the GMO AIR Official Blog, covering how to generate robot motions from text using Kimodo and practical techniques to refine them into clean, physically plausible movements.',
+          'Based on my original articles "Kimodo入門" and "Kimodoで綺麗なモーションを作ろう".',
         ],
       },
     },
     {
-      id: 'minimal-design-notes',
-      date: '2026-12-10',
-      kind: 'note',
+      id: 'gmo-air-smp-g1',
+      date: '2026-07',
+      kind: 'blog',
+      source: 'GMO AIR 公式ブログ',
       title: {
-        ja: '個人サイトを長く運用するためのシンプルな設計メモ',
-        en: 'Notes on keeping a personal website easy to maintain',
+        ja: 'SMPでUnitree G1に自然な動きを学習させる',
+        en: 'Training Natural Motions on Unitree G1 with SMP',
       },
       summary: {
-        ja: '複雑な CMS を入れずに、型付きの単一データファイルと自動デプロイで更新の心理的ハードルを下げる工夫について。',
-        en: 'Lowering the friction of updating a personal site with a single typed data module and zero-touch deployments.',
+        ja: 'ヒューマノイドロボット Unitree G1 に対し、SMP を用いた強化学習によって自然な全身動作を獲得させる取り組みについて解説。',
+        en: 'Exploring reinforcement learning with SMP to teach natural whole-body motions to the Unitree G1 humanoid robot.',
       },
-      readingTime: { ja: '3分で読了', en: '3 min read' },
       body: {
         ja: [
-          '個人サイトで一番多い挫折理由は「更新が面倒になること」だと感じています。ビルド設定や依存関係が複雑になるほど、ちょっとした文言修正すら億劫になりがちです。',
-          'そこでこのポータルでは、コンテンツをすべて 1 つの TypeScript ファイル（src/data/siteData.ts）に集約し、型チェックで入力ミスを防ぎつつすぐに編集できる構成にしました。',
-          '外部のブログサービス（Zenn や Note など）に書いた記事も、externalUrl を設定すればポータルからシームレスにリンクできます。',
+          'GMO AIR 公式ブログにて、ヒューマノイドロボット Unitree G1 の全身制御において、SMP（Symmetric Motion Prior 等）を活用し自然な動きを強化学習で獲得するアプローチを解説しています。',
+          'シミュレーション上での学習設計から実機を見据えた動作の自然さの検証までを紹介しています。',
         ],
         en: [
-          'The biggest reason personal sites go stale is maintenance friction. When updating a paragraph feels like a chore, it rarely happens.',
-          'Keeping all site content in one strongly typed file (src/data/siteData.ts) makes quick edits painless while catching typos at build time.',
-          'External posts on platforms like Zenn or Note can also be linked directly alongside native notes using the optional externalUrl field.',
+          'Published on the GMO AIR Official Blog, detailing our approach to training natural whole-body movements for the Unitree G1 humanoid robot using SMP-based reinforcement learning.',
         ],
+      },
+    },
+    {
+      id: 'zenn-profile',
+      date: '2026',
+      kind: 'zenn',
+      source: 'Zenn (zenn.dev/atokiwa)',
+      title: {
+        ja: 'Zenn 技術記事一覧（ヒューマノイドロボット・Physical AI・強化学習）',
+        en: 'Technical Articles on Zenn (Humanoid Robotics, Physical AI & RL)',
+      },
+      summary: {
+        ja: '個人アカウント「a.tokiwa | 常盤晟」にて、ヒューマノイドロボットや Physical AI 関連の技術メモ・検証記事を公開しています。',
+        en: 'Personal technical notes and hands-on articles on humanoid robotics and Physical AI published under a.tokiwa on Zenn.',
+      },
+      externalUrl: 'https://zenn.dev/atokiwa',
+      body: {
+        ja: [],
+        en: [],
       },
     },
   ] as PostItem[],
@@ -293,42 +447,62 @@ export const siteData = {
     {
       id: 'github',
       label: 'GitHub',
-      handle: '@akira-tokiwa',
+      handle: '@atokiwa-tech',
       description: {
-        ja: '公開リポジトリ・コード・OSS活動',
-        en: 'Repositories, code, and open-source work',
+        ja: '研究コード・解析パイプライン・博士論文ソース等',
+        en: 'Research repositories, pipelines, and thesis source',
       },
-      url: 'https://github.com/akira-tokiwa',
-    },
-    {
-      id: 'x',
-      label: 'X (Twitter)',
-      handle: '@akira_tokiwa',
-      description: {
-        ja: '日々のつぶやき・開発ログ（URLを更新してください）',
-        en: 'Daily updates & build logs (update URL)',
-      },
-      url: 'https://x.com/',
+      url: 'https://github.com/atokiwa-tech',
     },
     {
       id: 'zenn',
       label: 'Zenn',
-      handle: 'zenn.dev',
+      handle: 'zenn.dev/atokiwa',
       description: {
-        ja: '技術記事・スクラップ（URLを更新してください）',
-        en: 'Technical articles & scraps (update URL)',
+        ja: 'ヒューマノイドロボット・Physical AI 技術記事',
+        en: 'Technical articles on humanoid robotics & Physical AI',
       },
-      url: 'https://zenn.dev/',
+      url: 'https://zenn.dev/atokiwa',
     },
     {
-      id: 'note',
-      label: 'note',
-      handle: 'note.com',
+      id: 'x',
+      label: 'X (Twitter)',
+      handle: '@atokiwa_tech',
       description: {
-        ja: 'エッセイ・振り返り記事（URLを更新してください）',
-        en: 'Essays & reflections (update URL)',
+        ja: 'ロボティクス・AI・研究に関する発信',
+        en: 'Updates on robotics, Physical AI, and research',
       },
-      url: 'https://note.com/',
+      url: 'https://x.com/atokiwa_tech',
+    },
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      handle: 'in/akira-tokiwa',
+      description: {
+        ja: '経歴・プロフェッショナルプロフィール',
+        en: 'Career history and professional profile',
+      },
+      url: 'https://www.linkedin.com/in/akira-tokiwa',
+    },
+    {
+      id: 'orcid',
+      label: 'ORCID',
+      handle: '0000-0002-1116-249X',
+      description: {
+        ja: '研究者識別子・論文業績レコード',
+        en: 'Persistent researcher identifier & publication record',
+      },
+      url: 'https://orcid.org/0000-0002-1116-249X',
+    },
+    {
+      id: 'scholar',
+      label: 'Google Scholar',
+      handle: 'Akira Tokiwa (Kavli IPMU)',
+      description: {
+        ja: '査読付き論文・引用情報一覧',
+        en: 'Peer-reviewed publications and citation metrics',
+      },
+      url: 'https://scholar.google.com/scholar?q=%22Akira+Tokiwa%22',
     },
   ] satisfies SocialLink[],
 }

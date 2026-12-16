@@ -9,6 +9,8 @@ import {
   Copy,
   FileText,
   Globe,
+  GraduationCap,
+  IdCard,
   Mail,
   MapPin,
   MessageSquare,
@@ -21,11 +23,13 @@ import {
   type Lang,
   type PostItem,
   type ProjectCategory,
+  type PublicationField,
   type SocialLink,
   siteData,
 } from './data/siteData'
 
-type FilterOption = 'all' | ProjectCategory
+type ProjectFilter = 'all' | ProjectCategory
+type PubFilter = 'all' | PublicationField
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -43,6 +47,20 @@ function GitHubIcon({ size = 18 }: { size?: number }) {
   )
 }
 
+function LinkedInIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.17H5.96V17.34H8.34M7.15 9.19C7.91 9.19 8.53 8.57 8.53 7.81C8.53 7.05 7.91 6.43 7.15 6.43C6.39 6.43 5.77 7.05 5.77 7.81C5.77 8.57 6.39 9.19 7.15 9.19M18.04 17.34V13.4C18.04 11.47 17.62 9.98 15.37 9.98C14.28 9.98 13.55 10.58 13.25 11.14H13.22V10.17H10.94V17.34H13.32V13.79C13.32 12.85 13.5 11.95 14.66 11.95C15.8 11.95 15.82 13.02 15.82 13.85V17.34H18.04Z" />
+    </svg>
+  )
+}
+
 function getSocialIcon(id: SocialLink['id']) {
   switch (id) {
     case 'github':
@@ -51,10 +69,12 @@ function getSocialIcon(id: SocialLink['id']) {
       return <MessageSquare size={18} />
     case 'zenn':
       return <Code2 size={18} />
-    case 'note':
-      return <FileText size={18} />
-    case 'email':
-      return <Mail size={18} />
+    case 'linkedin':
+      return <LinkedInIcon size={18} />
+    case 'orcid':
+      return <IdCard size={18} />
+    case 'scholar':
+      return <GraduationCap size={18} />
     default:
       return <Globe size={18} />
   }
@@ -66,7 +86,8 @@ export function App() {
     const saved = window.localStorage.getItem('portal-lang')
     return saved === 'en' || saved === 'ja' ? saved : 'ja'
   })
-  const [projectFilter, setProjectFilter] = useState<FilterOption>('all')
+  const [pubFilter, setPubFilter] = useState<PubFilter>('all')
+  const [projectFilter, setProjectFilter] = useState<ProjectFilter>('all')
   const [activePost, setActivePost] = useState<PostItem | null>(null)
   const [copiedEmail, setCopiedEmail] = useState(false)
 
@@ -75,22 +96,32 @@ export function App() {
     window.localStorage.setItem('portal-lang', lang)
   }, [lang])
 
+  const filteredPublications =
+    pubFilter === 'all'
+      ? siteData.publications
+      : siteData.publications.filter((pub) => pub.field === pubFilter)
+
   const filteredProjects =
     projectFilter === 'all'
       ? siteData.projects
       : siteData.projects.filter((project) => project.category === projectFilter)
 
   const categoryLabels: Record<ProjectCategory, string> = {
+    robotics: siteData.ui.filterRobotics[lang],
+    astrophysics: siteData.ui.filterAstro[lang],
     web: siteData.ui.filterWeb[lang],
-    tool: siteData.ui.filterTool[lang],
-    experiment: siteData.ui.filterExperiment[lang],
   }
 
-  const filterButtons: { key: FilterOption; label: string }[] = [
+  const pubFilterButtons: { key: PubFilter; label: string }[] = [
+    { key: 'all', label: siteData.ui.pubAll[lang] },
+    { key: 'robotics', label: siteData.ui.pubRobotics[lang] },
+    { key: 'astrophysics', label: siteData.ui.pubAstro[lang] },
+  ]
+
+  const projectFilterButtons: { key: ProjectFilter; label: string }[] = [
     { key: 'all', label: siteData.ui.filterAll[lang] },
+    { key: 'astrophysics', label: siteData.ui.filterAstro[lang] },
     { key: 'web', label: siteData.ui.filterWeb[lang] },
-    { key: 'tool', label: siteData.ui.filterTool[lang] },
-    { key: 'experiment', label: siteData.ui.filterExperiment[lang] },
   ]
 
   const handleCopyEmail = async () => {
@@ -116,15 +147,20 @@ export function App() {
               <span>{siteData.profile.status[lang]}</span>
             </div>
 
-            <h1 className="hero-title">{siteData.profile.name}</h1>
+            <h1 className="hero-title">
+              {lang === 'ja' ? siteData.profile.nameJa : siteData.profile.nameEn}
+              <span className="hero-title-sub">
+                {lang === 'ja' ? siteData.profile.nameEn : siteData.profile.nameJa}
+              </span>
+            </h1>
             <p className="hero-role">
               {siteData.profile.handle} · {siteData.profile.role[lang]}
             </p>
             <p className="hero-tagline">{siteData.profile.tagline[lang]}</p>
 
             <div className="hero-cta">
-              <a href="#projects" className="btn btn-primary">
-                <span>{siteData.ui.viewProjects[lang]}</span>
+              <a href="#publications" className="btn btn-primary">
+                <span>{siteData.ui.viewResearch[lang]}</span>
                 <ArrowRight size={16} />
               </a>
               <a href="#links" className="btn btn-secondary">
@@ -138,19 +174,37 @@ export function App() {
                 {siteData.profile.location[lang]}
               </span>
               <a
-                href="https://github.com/akira-tokiwa"
+                href="https://github.com/atokiwa-tech"
                 target="_blank"
                 rel="noreferrer"
                 className="hero-meta-item nav-link"
               >
                 <GitHubIcon size={15} />
-                github.com/akira-tokiwa
+                github.com/atokiwa-tech
+              </a>
+              <a
+                href={`https://orcid.org/${siteData.profile.orcid}`}
+                target="_blank"
+                rel="noreferrer"
+                className="hero-meta-item nav-link"
+              >
+                <IdCard size={15} />
+                ORCID: {siteData.profile.orcid}
+              </a>
+              <a
+                href="https://zenn.dev/atokiwa"
+                target="_blank"
+                rel="noreferrer"
+                className="hero-meta-item nav-link"
+              >
+                <FileText size={15} />
+                zenn.dev/atokiwa
               </a>
             </div>
           </div>
         </section>
 
-        {/* About */}
+        {/* 01 / About */}
         <section id="about" className="section">
           <div className="container">
             <div className="section-header">
@@ -207,18 +261,82 @@ export function App() {
           </div>
         </section>
 
-        {/* Projects */}
+        {/* 02 / Research & Publications */}
+        <section id="publications" className="section">
+          <div className="container">
+            <div className="section-header">
+              <div>
+                <div className="section-eyebrow">02 / Research</div>
+                <h2 className="section-title">{siteData.ui.pubHeading[lang]}</h2>
+                <p className="section-sub">{siteData.ui.pubSub[lang]}</p>
+              </div>
+
+              <div className="filter-bar" role="tablist" aria-label="Publication fields">
+                {pubFilterButtons.map((btn) => (
+                  <button
+                    key={btn.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={pubFilter === btn.key}
+                    className={`filter-btn ${pubFilter === btn.key ? 'active' : ''}`}
+                    onClick={() => setPubFilter(btn.key)}
+                  >
+                    {btn.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="pub-list">
+              {filteredPublications.map((pub) => (
+                <article key={pub.id} className="pub-item">
+                  <div className="pub-year">{pub.year}</div>
+                  <div className="pub-content">
+                    <div className="pub-meta">
+                      <span
+                        className={`badge ${pub.role === 'first' ? '' : 'badge-neutral'}`}
+                      >
+                        {pub.role === 'first'
+                          ? siteData.ui.firstAuthor[lang]
+                          : siteData.ui.coAuthor[lang]}
+                      </span>
+                      <span className="pub-venue">{pub.venue}</span>
+                    </div>
+                    <h3 className="pub-title">
+                      {pub.url ? (
+                        <a
+                          href={pub.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="pub-title-link"
+                        >
+                          <span>{pub.title[lang]}</span>
+                          <ArrowUpRight size={15} />
+                        </a>
+                      ) : (
+                        pub.title[lang]
+                      )}
+                    </h3>
+                    {pub.note && <p className="pub-note">{pub.note[lang]}</p>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 03 / Open-Source & Projects */}
         <section id="projects" className="section">
           <div className="container">
             <div className="section-header">
               <div>
-                <div className="section-eyebrow">02 / Portfolio</div>
+                <div className="section-eyebrow">03 / Repositories</div>
                 <h2 className="section-title">{siteData.ui.projectsHeading[lang]}</h2>
                 <p className="section-sub">{siteData.ui.projectsSub[lang]}</p>
               </div>
 
               <div className="filter-bar" role="tablist" aria-label="Project categories">
-                {filterButtons.map((btn) => (
+                {projectFilterButtons.map((btn) => (
                   <button
                     key={btn.key}
                     type="button"
@@ -284,12 +402,12 @@ export function App() {
           </div>
         </section>
 
-        {/* Writing & Notes */}
+        {/* 04 / Writing & Tech Blog */}
         <section id="writing" className="section">
           <div className="container">
             <div className="section-header">
               <div>
-                <div className="section-eyebrow">03 / Writing</div>
+                <div className="section-eyebrow">04 / Writing</div>
                 <h2 className="section-title">{siteData.ui.writingHeading[lang]}</h2>
                 <p className="section-sub">{siteData.ui.writingSub[lang]}</p>
               </div>
@@ -311,13 +429,13 @@ export function App() {
                         <span className="post-kind">
                           {siteData.ui.kindLabel[post.kind][lang]}
                         </span>
-                        <span className="post-readtime">{post.readingTime[lang]}</span>
+                        <span className="post-readtime">{post.source}</span>
                       </div>
                       <h3 className="post-title">{post.title[lang]}</h3>
                       <p className="post-summary">{post.summary[lang]}</p>
                     </div>
                     <span className="post-action">
-                      {siteData.ui.readMore[lang]}
+                      {siteData.ui.openExternal[lang]}
                       <ArrowUpRight size={15} />
                     </span>
                   </a>
@@ -334,7 +452,7 @@ export function App() {
                         <span className="post-kind">
                           {siteData.ui.kindLabel[post.kind][lang]}
                         </span>
-                        <span className="post-readtime">{post.readingTime[lang]}</span>
+                        <span className="post-readtime">{post.source}</span>
                       </div>
                       <h3 className="post-title">{post.title[lang]}</h3>
                       <p className="post-summary">{post.summary[lang]}</p>
@@ -350,12 +468,12 @@ export function App() {
           </div>
         </section>
 
-        {/* Links & Connect */}
+        {/* 05 / Links & Accounts */}
         <section id="links" className="section">
           <div className="container">
             <div className="section-header">
               <div>
-                <div className="section-eyebrow">04 / Links</div>
+                <div className="section-eyebrow">05 / Links</div>
                 <h2 className="section-title">{siteData.ui.linksHeading[lang]}</h2>
                 <p className="section-sub">{siteData.ui.linksSub[lang]}</p>
               </div>
@@ -406,7 +524,8 @@ export function App() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <span>
-            © {CURRENT_YEAR} {siteData.profile.name} · Hosted on GitHub Pages
+            © {CURRENT_YEAR} {siteData.profile.nameEn} ({siteData.profile.nameJa}) · Hosted on
+            GitHub Pages
           </span>
           <a href="#top" className="footer-top-link">
             <ArrowUp size={14} />
