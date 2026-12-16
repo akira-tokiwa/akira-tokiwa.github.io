@@ -1,81 +1,89 @@
-import { Menu, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useState } from 'react'
 import { type Lang, siteData } from '../data/siteData'
 
+export type Theme = 'light' | 'dark'
+
 interface HeaderProps {
   lang: Lang
+  theme: Theme
+  activeId: string
   onChangeLang: (lang: Lang) => void
+  onToggleTheme: () => void
 }
 
-export function Header({ lang, onChangeLang }: HeaderProps) {
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  const navItems = [
-    { href: '#about', label: siteData.nav.about[lang] },
-    { href: '#publications', label: siteData.nav.publications[lang] },
-    { href: '#projects', label: siteData.nav.projects[lang] },
-    { href: '#writing', label: siteData.nav.writing[lang] },
-    { href: '#links', label: siteData.nav.links[lang] },
+export function Header({ lang, theme, activeId, onChangeLang, onToggleTheme }: HeaderProps) {
+  const [open, setOpen] = useState(false)
+  const nav = siteData.ui.nav
+  const items = [
+    { id: 'about', label: nav.about[lang] },
+    { id: 'experience', label: nav.experience[lang] },
+    { id: 'research', label: nav.research[lang] },
+    { id: 'writing', label: nav.writing[lang] },
+    { id: 'contact', label: nav.contact[lang] },
   ]
 
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a href="#top" className="brand" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark">{siteData.profile.monogram}</span>
-          <span className="brand-name">
-            {lang === 'ja' ? siteData.profile.nameJa : siteData.profile.nameEn}
+        <a href="#top" className="brand" onClick={() => setOpen(false)}>
+          <span className="brand-mark">{siteData.profile.initials}</span>
+          <span className="brand-text">
+            <span className="brand-name">{siteData.profile.nameEn}</span>
+            <span className="brand-sub">{siteData.profile.nameJa}</span>
           </span>
         </a>
 
         <nav className="nav-desktop" aria-label="Primary">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
+          {items.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`nav-link ${activeId === item.id ? 'is-active' : ''}`}
+              aria-current={activeId === item.id ? 'true' : undefined}
+            >
               {item.label}
             </a>
           ))}
         </nav>
 
         <div className="header-actions">
-          <div className="lang-toggle" role="group" aria-label="Language switch">
-            <button
-              type="button"
-              className={`lang-btn ${lang === 'ja' ? 'active' : ''}`}
-              onClick={() => onChangeLang('ja')}
-              aria-pressed={lang === 'ja'}
-            >
-              JA
-            </button>
-            <button
-              type="button"
-              className={`lang-btn ${lang === 'en' ? 'active' : ''}`}
-              onClick={() => onChangeLang('en')}
-              aria-pressed={lang === 'en'}
-            >
-              EN
-            </button>
+          <div className="seg" role="group" aria-label="Language">
+            {(['ja', 'en'] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                className={`seg-btn ${lang === l ? 'is-active' : ''}`}
+                aria-pressed={lang === l}
+                onClick={() => onChangeLang(l)}
+              >
+                {l.toUpperCase()}
+              </button>
+            ))}
           </div>
-
           <button
             type="button"
-            className="mobile-menu-btn"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={menuOpen}
+            className="icon-btn"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+          <button
+            type="button"
+            className="icon-btn menu-btn"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Menu"
+            aria-expanded={open}
+          >
+            {open ? <X size={17} /> : <Menu size={17} />}
           </button>
         </div>
       </div>
 
-      <nav className={`mobile-nav ${menuOpen ? 'open' : ''}`} aria-label="Mobile">
-        {navItems.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className="nav-link"
-            onClick={() => setMenuOpen(false)}
-          >
+      <nav className={`mobile-nav ${open ? 'is-open' : ''}`} aria-label="Mobile">
+        {items.map((item) => (
+          <a key={item.id} href={`#${item.id}`} className="nav-link" onClick={() => setOpen(false)}>
             {item.label}
           </a>
         ))}
