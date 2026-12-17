@@ -2,84 +2,26 @@
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>常盤 晟 Akira Tokiwa — Physical AI & Robotics Engineer / Ph.D. in Physics</title>
-    <meta
-      name="description"
-      content="常盤 晟（Akira Tokiwa, Ph.D.）— GMO AIR の Physical AI / ロボティクスエンジニア。Unitree G1 ヒューマノイドの全身制御・強化学習・VLA を研究開発。東京大学 / Kavli IPMU で理学博士（物理学）。"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--head-->
     <meta name="author" content="Akira Tokiwa" />
-    <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#08090d" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-
-    <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Akira Tokiwa 常盤 晟 — Physical AI & Robotics Engineer" />
-    <meta
-      property="og:description"
-      content="Humanoid whole-body control, RL & VLA at GMO AIR. Ph.D. in Physics (UTokyo / Kavli IPMU)."
-    />
-    <meta property="profile:first_name" content="Akira" />
-    <meta property="profile:last_name" content="Tokiwa" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:creator" content="@atokiwa_tech" />
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Akira Tokiwa",
-        "alternateName": "常盤 晟",
-        "jobTitle": "Physical AI & Robotics Engineer",
-        "worksFor": { "@type": "Organization", "name": "GMO Internet Group, Inc." },
-        "alumniOf": [
-          { "@type": "CollegeOrUniversity", "name": "The University of Tokyo" },
-          { "@type": "ResearchOrganization", "name": "Kavli IPMU" }
-        ],
-        "hasCredential": { "@type": "EducationalOccupationalCredential", "credentialCategory": "Ph.D. in Physics" },
-        "knowsAbout": ["Humanoid robotics", "Whole-body control", "Reinforcement learning", "Vision-Language-Action models", "Loco-manipulation", "Weak gravitational lensing", "Cosmological simulation"],
-        "identifier": "https://orcid.org/0000-0002-1116-249X",
-        "sameAs": [
-          "https://github.com/atokiwa-tech",
-          "https://www.linkedin.com/in/akira-tokiwa",
-          "https://x.com/atokiwa_tech",
-          "https://zenn.dev/atokiwa",
-          "https://orcid.org/0000-0002-1116-249X"
-        ]
-      }
-    </script>
-
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#edefea" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="me" href="https://github.com/atokiwa-tech" />
     <script>
-      // Apply saved / system theme before paint to avoid a flash.
       ;(function () {
         try {
           var t = localStorage.getItem('portal-theme')
-          if (t !== 'light' && t !== 'dark') {
-            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-          }
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
           document.documentElement.dataset.theme = t
-          var l = localStorage.getItem('portal-lang')
-          if (l === 'ja' || l === 'en') document.documentElement.lang = l
+          if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0f1522')
         } catch (e) {}
       })()
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
-    <noscript>
-      <p style="padding: 24px; font-family: sans-serif">
-        常盤 晟 / Akira Tokiwa — Physical AI &amp; Robotics Engineer (GMO AIR), Ph.D. in Physics (UTokyo / Kavli IPMU).
-        <a href="https://github.com/atokiwa-tech">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/akira-tokiwa">LinkedIn</a>
-      </p>
-    </noscript>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -30,6 +30,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint and audit dependencies
+        run: |
+          npm run lint
+          npm audit --audit-level=high --omit=dev
+
+      # Type-checks, builds, and prerenders / and /en/ (see scripts/prerender.mjs)
       - name: Build
         run: npm run build
 

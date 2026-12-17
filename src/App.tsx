@@ -1,606 +1,421 @@
+import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Header } from './components/Header'
 import {
-  ArrowRight,
-  ArrowUp,
   ArrowUpRight,
-  Atom,
-  Bot,
-  Building2,
   Check,
   Copy,
-  Crosshair,
-  GraduationCap,
-  Mail,
-  MapPin,
-  Mic,
-  Printer,
-} from 'lucide-react'
-import { type ReactNode, useEffect, useRef, useState } from 'react'
-import { Header, type Theme } from './components/Header'
-import {
+  Download,
   GitHubIcon,
   LinkedInIcon,
+  Mail,
   OrcidIcon,
+  Pause,
+  Play,
   ScholarIcon,
   XIcon,
   ZennIcon,
 } from './components/Icons'
-import { type Field, type Lang, type SocialLink, type Strength, siteData } from './data/siteData'
+import { PointLightWalker } from './components/PointLightWalker'
+import {
+  about,
+  type Field,
+  type Lang,
+  links,
+  posts,
+  profile,
+  publications,
+  repos,
+  SITE_URL,
+  type SocialLink,
+  timeline,
+  ui,
+} from './data/siteData'
 
-const CURRENT_YEAR = new Date().getFullYear()
-const SECTION_IDS = ['about', 'experience', 'research', 'writing', 'contact']
+type FieldFilter = 'all' | Field
 
-const socialIcon: Record<SocialLink['id'], ReactNode> = {
-  github: <GitHubIcon size={18} />,
-  linkedin: <LinkedInIcon size={18} />,
-  x: <XIcon size={16} />,
-  zenn: <ZennIcon size={16} />,
-  orcid: <OrcidIcon size={18} />,
-  scholar: <ScholarIcon size={17} />,
+const linkIcon: Record<SocialLink['id'], ReactNode> = {
+  github: <GitHubIcon size={16} />,
+  linkedin: <LinkedInIcon size={16} />,
+  x: <XIcon size={14} />,
+  zenn: <ZennIcon size={14} />,
+  orcid: <OrcidIcon size={16} />,
+  scholar: <ScholarIcon size={15} />,
 }
 
-const strengthIcon: Record<Strength['icon'], ReactNode> = {
-  bot: <Bot size={20} />,
-  atom: <Atom size={20} />,
-  mic: <Mic size={20} />,
-}
+const PUB_COUNTS: Record<FieldFilter, number> = { all: publications.length, robotics: 0, astrophysics: 0 }
+for (const p of publications) PUB_COUNTS[p.field]++
 
-function readInitialLang(): Lang {
-  if (typeof window === 'undefined') return 'ja'
-  const saved = window.localStorage.getItem('portal-lang')
-  if (saved === 'ja' || saved === 'en') return saved
-  return navigator.language.toLowerCase().startsWith('ja') ? 'ja' : 'en'
+const MONTH_FORMAT: Record<Lang, Intl.DateTimeFormat> = {
+  ja: new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: 'long', timeZone: 'UTC' }),
+  en: new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' }),
 }
+const formatMonth = (month: string, lang: Lang) => MONTH_FORMAT[lang].format(new Date(`${month}-01T00:00:00Z`))
 
-function readInitialTheme(): Theme {
-  if (typeof document === 'undefined') return 'light'
-  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
-}
+const SITE_HOST = SITE_URL.replace(/^https:\/\//, '').replace(/\/$/, '')
 
-function SectionHead({ eyebrow, title, index }: { eyebrow: string; title: string; index: string }) {
+/** External link that tells assistive tech it opens a new tab. */
+function ExternalLink({ href, lang, className, rel, children }: {
+  href: string
+  lang: Lang
+  className?: string
+  rel?: string
+  children: ReactNode
+}) {
   return (
-    <div className="section-head reveal">
-      <div className="eyebrow">
-        <span className="eyebrow-index">{index}</span>
-        <span className="eyebrow-line" aria-hidden="true" />
-        <span>{eyebrow}</span>
-      </div>
-      <h2 className="section-title">{title}</h2>
-    </div>
+    <a href={href} target="_blank" rel={rel ?? 'noreferrer'} className={className}>
+      {children}
+      <span className="visually-hidden">{ui.newTab[lang]}</span>
+    </a>
   )
 }
 
-export function App() {
-  const [lang, setLang] = useState<Lang>(readInitialLang)
-  const [theme, setTheme] = useState<Theme>(readInitialTheme)
-  const [activeId, setActiveId] = useState('')
-  const [pubFilter, setPubFilter] = useState<'all' | Field>('all')
-  const [copied, setCopied] = useState(false)
-  const progressRef = useRef<HTMLDivElement>(null)
+function HeroFigure({ lang }: { lang: Lang }) {
+  const [showBones, setShowBones] = useState(false)
+  const [paused, setPaused] = useState(false)
+  return (
+    <figure className="plate">
+      <div className="plate-frame">
+        <PointLightWalker showBones={showBones} paused={paused} label={ui.figure.alt[lang]} />
+      </div>
+      <div className="plate-bar">
+        <p className="plate-caption">{ui.figure.caption[lang]}</p>
+        <div className="plate-controls">
+          <button type="button" className="plate-btn" aria-pressed={showBones} onClick={() => setShowBones((v) => !v)}>
+            <span className="plate-check" aria-hidden="true">
+              {showBones && <Check size={12} />}
+            </span>
+            {ui.figure.showBones[lang]}
+          </button>
+          <button
+            type="button"
+            className="plate-btn motion-only"
+            onClick={() => setPaused((v) => !v)}
+            aria-label={paused ? ui.animation.play[lang] : ui.animation.pause[lang]}
+          >
+            {paused ? <Play size={13} /> : <Pause size={13} />}
+            {paused ? ui.figure.play[lang] : ui.figure.pause[lang]}
+          </button>
+        </div>
+      </div>
+    </figure>
+  )
+}
 
-  const { profile, ui } = siteData
+const FIELD_EVENT = 'fieldchange'
+const readField = (): FieldFilter => {
+  const param = new URLSearchParams(window.location.search).get('field')
+  return param === 'robotics' || param === 'astrophysics' ? param : 'all'
+}
+const subscribeField = (onChange: () => void) => {
+  window.addEventListener(FIELD_EVENT, onChange)
+  window.addEventListener('popstate', onChange)
+  return () => {
+    window.removeEventListener(FIELD_EVENT, onChange)
+    window.removeEventListener('popstate', onChange)
+  }
+}
 
-  useEffect(() => {
-    document.documentElement.lang = lang
-    window.localStorage.setItem('portal-lang', lang)
-  }, [lang])
+function Research({ lang }: { lang: Lang }) {
+  // The filter lives in the URL (?field=), so it is shareable; the prerendered HTML shows "all".
+  const field = useSyncExternalStore(subscribeField, readField, () => 'all' as FieldFilter)
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    window.localStorage.setItem('portal-theme', theme)
-  }, [theme])
+  const choose = (next: FieldFilter) => {
+    const url = new URL(window.location.href)
+    if (next === 'all') url.searchParams.delete('field')
+    else url.searchParams.set('field', next)
+    window.history.replaceState(null, '', url)
+    window.dispatchEvent(new Event(FIELD_EVENT))
+  }
 
-  // Scroll progress bar (no re-render)
-  useEffect(() => {
-    const onScroll = () => {
-      const el = progressRef.current
-      if (!el) return
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      el.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  const visible = field === 'all' ? publications : publications.filter((p) => p.field === field)
 
-  // Reveal-on-scroll
-  useEffect(() => {
-    const nodes = Array.from(document.querySelectorAll<HTMLElement>('.reveal'))
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce || !('IntersectionObserver' in window)) {
-      nodes.forEach((n) => n.classList.add('is-visible'))
-      return
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible')
-            io.unobserve(e.target)
-          }
-        })
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
-    )
-    nodes.forEach((n) => io.observe(n))
-    return () => io.disconnect()
-  }, [])
+  return (
+    <section id="research" className="section" aria-labelledby="research-title">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="research-title" className="section-title">
+            {ui.researchTitle[lang]}
+          </h2>
+          <div className="filters" role="group" aria-label={ui.filterLabel[lang]}>
+            {(['all', 'robotics', 'astrophysics'] as const).map((key) => (
+              <button key={key} type="button" className="filter" aria-pressed={field === key} onClick={() => choose(key)}>
+                {ui.filters[key][lang]}{' '}
+                <span className="filter-count">
+                  <span className="visually-hidden">(</span>
+                  {PUB_COUNTS[key]}
+                  <span className="visually-hidden">)</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
 
-  // Active nav section
-  useEffect(() => {
-    if (!('IntersectionObserver' in window)) return
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActiveId(e.target.id)
-        })
-      },
-      { rootMargin: '-40% 0px -55% 0px' },
-    )
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) io.observe(el)
-    })
-    return () => io.disconnect()
-  }, [])
+        <p className="visually-hidden" role="status">
+          {ui.resultCount[lang].replace('{n}', String(visible.length))}
+        </p>
 
-  const copyEmail = async () => {
+        <ol className="biblio">
+          {visible.map((p) => (
+            <li key={p.id} className="biblio-item">
+              <span className="biblio-year">{p.year}</span>
+              <div>
+                <p className="biblio-title" lang={p.kind === 'journal' ? 'en' : undefined}>
+                  {p.url ? (
+                    <ExternalLink href={p.url} lang={lang} className="text-link">
+                      {p.title[lang]}
+                      <ArrowUpRight size={14} className="inline-icon" />
+                    </ExternalLink>
+                  ) : (
+                    p.title[lang]
+                  )}
+                </p>
+                <p className="biblio-meta">
+                  <span>{p.venue[lang]}</span>{' '}
+                  <span className="biblio-role" data-first={p.firstAuthor || undefined}>
+                    {p.firstAuthor ? ui.firstAuthor[lang] : ui.coAuthor[lang]}
+                  </span>{' '}
+                  <span>{p.kind === 'journal' ? ui.journal[lang] : ui.talk[lang]}</span>
+                </p>
+                {p.note && <p className="biblio-note">{p.note[lang]}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <h3 className="sub-title">{ui.codeTitle[lang]}</h3>
+        <ul className="rows">
+          {repos.map((r) => (
+            <li key={r.name}>
+              <ExternalLink href={r.url} lang={lang} className="row-link">
+                <span className="row-main">
+                  <span className="repo-name" translate="no">
+                    {r.name}
+                  </span>{' '}
+                  <span className="row-desc">{r.description[lang]}</span>
+                </span>{' '}
+                <span className="row-side" translate="no">
+                  {r.language}
+                </span>
+                <ArrowUpRight size={16} className="row-arrow" />
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function Contact({ lang }: { lang: Lang }) {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const timer = useRef(0)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  const copy = async () => {
+    window.clearTimeout(timer.current)
     try {
       await navigator.clipboard.writeText(profile.email)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1800)
+      setStatus('copied')
+      timer.current = window.setTimeout(() => setStatus('idle'), 2500)
     } catch {
-      window.location.href = `mailto:${profile.email}`
+      setStatus('failed')
     }
   }
 
-  const pubs =
-    pubFilter === 'all'
-      ? siteData.publications
-      : siteData.publications.filter((p) => p.field === pubFilter)
+  return (
+    <section id="contact" className="section contact" aria-labelledby="contact-title">
+      <div className="wrap">
+        <h2 id="contact-title" className="section-title">
+          {ui.contactTitle[lang]}
+        </h2>
+        <p className="contact-body">{ui.contactBody[lang]}</p>
+        <p className="contact-email">
+          <a href={`mailto:${profile.email}`} translate="no">
+            {profile.email}
+          </a>
+        </p>
+        <div className="copy-row">
+          <button type="button" className="button button-line" onClick={copy}>
+            {status === 'copied' ? <Check size={16} /> : <Copy size={16} />}
+            {ui.copy[lang]}
+          </button>
+          <p className="copy-status" role="status">
+            {status === 'copied' ? ui.copied[lang] : status === 'failed' ? ui.copyFailed[lang] : ''}
+          </p>
+        </div>
 
-  const pubFilters: { key: 'all' | Field; label: string; count: number }[] = [
-    { key: 'all', label: ui.filterAll[lang], count: siteData.publications.length },
-    {
-      key: 'robotics',
-      label: ui.filterRobotics[lang],
-      count: siteData.publications.filter((p) => p.field === 'robotics').length,
-    },
-    {
-      key: 'astrophysics',
-      label: ui.filterAstro[lang],
-      count: siteData.publications.filter((p) => p.field === 'astrophysics').length,
-    },
-  ]
+        <h3 className="sub-title">{ui.elsewhere[lang]}</h3>
+        <ul className="links">
+          {links.map((l) => (
+            <li key={l.id}>
+              <ExternalLink href={l.url} lang={lang} rel={l.id === 'scholar' ? 'noreferrer' : 'noreferrer me'} className="link-item">
+                <span className="link-icon">{linkIcon[l.id]}</span>
+                <span className="link-label" translate="no">
+                  {l.label}
+                </span>{' '}
+                <span className="link-handle" translate="no">
+                  {l.handle}
+                </span>
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
 
+export function App({ lang }: { lang: Lang }) {
   const primaryName = lang === 'ja' ? profile.nameJa : profile.nameEn
   const secondaryName = lang === 'ja' ? profile.nameEn : profile.nameJa
 
   return (
-    <div id="top" className="page">
-      <div className="progress" ref={progressRef} aria-hidden="true" />
+    <>
       <a href="#main" className="skip-link">
-        Skip to content
+        {ui.skip[lang]}
       </a>
+      <Header lang={lang} />
 
-      <Header
-        lang={lang}
-        theme={theme}
-        activeId={activeId}
-        onChangeLang={setLang}
-        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-      />
-
-      <main id="main">
-        {/* ───────── HERO ───────── */}
-        <section className="hero">
-          <div className="hero-bg" aria-hidden="true">
-            <div className="hero-grid" />
-            <div className="hero-glow hero-glow-a" />
-            <div className="hero-glow hero-glow-b" />
-          </div>
-
-          <div className="container hero-inner">
-            <div className="hero-copy">
-              <div className="pill reveal">
-                <span className="pill-dot" aria-hidden="true" />
-                <span>{profile.eyebrow[lang]}</span>
-                <span className="pill-sep" aria-hidden="true" />
-                <span className="pill-muted">GMO AIR</span>
-              </div>
-
-              <h1 className="hero-title reveal">
-                <span className="hero-title-pre">{profile.headline.pre[lang]}</span>
-                <span className="hero-title-accent">{profile.headline.accent[lang]}</span>
+      <main id="main" tabIndex={-1}>
+        <section className="hero" id="top" aria-labelledby="hero-name">
+          <div className="wrap hero-grid">
+            <div className="hero-text">
+              <h1 id="hero-name" className="hero-name" translate="no">
+                {primaryName}
               </h1>
+              <p className="hero-alt" translate="no" lang={lang === 'ja' ? 'en' : 'ja'}>
+                {secondaryName}
+              </p>
+              <p className="hero-positioning">{profile.positioning[lang]}</p>
 
-              <p className="hero-lead reveal">{profile.lead[lang]}</p>
+              <dl className="facts">
+                {profile.facts.map((f) => (
+                  <div key={f.term.en} className="fact">
+                    <dt>{f.term[lang]}</dt>
+                    <dd>{f.value[lang]}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="print-only" translate="no">
+                {profile.email} · {SITE_HOST}
+              </p>
 
-              <div className="hero-cta reveal">
-                <a href="#contact" className="btn btn-primary">
+              <div className="actions">
+                <a className="button button-solid" href={`mailto:${profile.email}`}>
                   <Mail size={16} />
-                  <span>{ui.ctaContact[lang]}</span>
+                  {ui.emailMe[lang]}
                 </a>
-                <a href="#research" className="btn btn-ghost">
-                  <span>{ui.ctaResearch[lang]}</span>
-                  <ArrowRight size={16} />
+                <a className="button button-line" href={`/cv-${lang}.pdf`} download={`Akira_Tokiwa_CV_${lang.toUpperCase()}.pdf`}>
+                  <Download size={16} />
+                  {ui.downloadCv[lang]}
                 </a>
-                <button type="button" className="btn btn-text" onClick={() => window.print()}>
-                  <Printer size={15} />
-                  <span>{ui.ctaPrint[lang]}</span>
-                </button>
               </div>
             </div>
+            <HeroFigure lang={lang} />
+          </div>
+        </section>
 
-            <aside className="id-card reveal" aria-label="Profile summary">
-              <div className="id-card-orbit" aria-hidden="true">
-                <span className="orbit orbit-1" />
-                <span className="orbit orbit-2" />
-                <span className="orbit-dot" />
-              </div>
-
-              <div className="id-card-head">
-                <div className="avatar" aria-hidden="true">
-                  <span>{profile.initials}</span>
-                </div>
-                <div>
-                  <div className="id-name">{primaryName}</div>
-                  <div className="id-name-sub">
-                    {secondaryName}
-                    {lang === 'ja' && <span className="id-kana"> · {profile.nameKana}</span>}
-                  </div>
-                </div>
-              </div>
-
-              <div className="id-title">{profile.title[lang]}</div>
-
-              <dl className="id-list">
-                <div className="id-row">
-                  <dt>
-                    <Building2 size={14} />
-                    {ui.cardCurrent[lang]}
-                  </dt>
-                  <dd>{profile.affiliation[lang]}</dd>
-                </div>
-                <div className="id-row">
-                  <dt>
-                    <Crosshair size={14} />
-                    {ui.cardFocus[lang]}
-                  </dt>
-                  <dd>{profile.focus[lang]}</dd>
-                </div>
-                <div className="id-row">
-                  <dt>
-                    <GraduationCap size={14} />
-                    {ui.cardDegree[lang]}
-                  </dt>
-                  <dd>{profile.degree[lang]}</dd>
-                </div>
-                <div className="id-row">
-                  <dt>
-                    <MapPin size={14} />
-                    {ui.cardBase[lang]}
-                  </dt>
-                  <dd>{profile.location[lang]}</dd>
-                </div>
-              </dl>
-
-              <div className="id-socials">
-                {siteData.links.map((l) => (
-                  <a
-                    key={l.id}
-                    href={l.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="id-social"
-                    aria-label={l.label}
-                    title={l.label}
-                  >
-                    {socialIcon[l.id]}
-                  </a>
+        <section id="about" className="section" aria-labelledby="about-title">
+          <div className="wrap about-grid">
+            <div>
+              <h2 id="about-title" className="section-title">
+                {ui.aboutTitle[lang]}
+              </h2>
+              <div className="prose">
+                {about.paragraphs[lang].map((p) => (
+                  <p key={p.slice(0, 24)}>{p}</p>
                 ))}
               </div>
-            </aside>
-          </div>
-
-          <div className="container">
-            <ul className="stats reveal">
-              {siteData.stats.map((s) => (
-                <li key={s.label.en} className="stat">
-                  <div className="stat-value">
-                    {s.value}
-                    {s.suffix && <span className="stat-suffix">{s.suffix}</span>}
+            </div>
+            <div className="skills-block">
+              <h3 className="sub-title sub-title-tight">{ui.skillsTitle[lang]}</h3>
+              <dl className="skills">
+                {about.skills.map((s) => (
+                  <div key={s.area.en} className="skill-row">
+                    <dt>{s.area[lang]}</dt>
+                    <dd>{s.items[lang]}</dd>
                   </div>
-                  <div className="stat-label">{s.label[lang]}</div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section id="work" className="section" aria-labelledby="work-title">
+          <div className="wrap">
+            <h2 id="work-title" className="section-title">
+              {ui.workTitle[lang]}
+            </h2>
+            <ol className="timeline">
+              {timeline.map((t) => (
+                <li key={t.start} className="timeline-item">
+                  <p className="timeline-years">
+                    <time dateTime={t.start}>{t.start}</time>–
+                    {t.end ? <time dateTime={t.end}>{t.end}</time> : ui.present[lang]}
+                  </p>
+                  <div>
+                    <h3 className="timeline-role">{t.role[lang]}</h3>
+                    <p className="timeline-org">{t.organization[lang]}</p>
+                    <p className="timeline-summary">{t.summary[lang]}</p>
+                  </div>
                 </li>
               ))}
+            </ol>
+          </div>
+        </section>
+
+        <Research lang={lang} />
+
+        <section id="writing" className="section" aria-labelledby="writing-title">
+          <div className="wrap">
+            <h2 id="writing-title" className="section-title">
+              {ui.writingTitle[lang]}
+            </h2>
+            <ul className="rows">
+              {posts.map((p) => {
+                const content = (
+                  <>
+                    <span className="row-main">
+                      <span className="post-title">{p.title[lang]}</span>{' '}
+                      <span className="row-desc">{p.summary[lang]}</span>
+                    </span>{' '}
+                    <span className="row-side">
+                      <span translate="no">{p.source}</span>
+                      <br />
+                      {p.month ? <time dateTime={p.month}>{formatMonth(p.month, lang)}</time> : ui.ongoing[lang]}
+                    </span>
+                    {p.url && <ArrowUpRight size={16} className="row-arrow" />}
+                  </>
+                )
+                return (
+                  <li key={p.id}>
+                    {p.url ? (
+                      <ExternalLink href={p.url} lang={lang} className="row-link">
+                        {content}
+                      </ExternalLink>
+                    ) : (
+                      <div className="row-link row-static">{content}</div>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </section>
 
-        {/* ───────── ABOUT ───────── */}
-        <section id="about" className="section">
-          <div className="container">
-            <SectionHead index="01" eyebrow={ui.aboutEyebrow[lang]} title={siteData.story.title[lang]} />
-
-            <div className="story">
-              <div className="story-text reveal">
-                {siteData.story.paragraphs[lang].map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-
-              <div className="bridge reveal" aria-label="Transferable skills">
-                <div className="bridge-card">
-                  <div className="bridge-label">
-                    <Atom size={15} />
-                    {siteData.story.from.label[lang]}
-                  </div>
-                  <ul>
-                    {siteData.story.from.items[lang].map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="bridge-arrow" aria-hidden="true">
-                  <span className="bridge-line" />
-                  <ArrowRight size={16} />
-                </div>
-                <div className="bridge-card bridge-card-accent">
-                  <div className="bridge-label">
-                    <Bot size={15} />
-                    {siteData.story.to.label[lang]}
-                  </div>
-                  <ul>
-                    {siteData.story.to.items[lang].map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="subhead reveal">
-              <span className="eyebrow-index">—</span>
-              <h3>{ui.strengthsTitle[lang]}</h3>
-            </div>
-            <div className="strengths">
-              {siteData.strengths.map((s, i) => (
-                <article key={s.title.en} className="strength reveal" style={{ transitionDelay: `${i * 80}ms` }}>
-                  <div className="strength-icon">{strengthIcon[s.icon]}</div>
-                  <h4 className="strength-title">{s.title[lang]}</h4>
-                  <p className="strength-body">{s.body[lang]}</p>
-                  <ul className="strength-points">
-                    {s.points.map((pt) => (
-                      <li key={pt.en}>
-                        <Check size={14} />
-                        {pt[lang]}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ───────── EXPERIENCE ───────── */}
-        <section id="experience" className="section section-alt">
-          <div className="container">
-            <SectionHead index="02" eyebrow={ui.expEyebrow[lang]} title={ui.expTitle[lang]} />
-
-            <ol className="timeline">
-              {siteData.timeline.map((t) => (
-                <li key={t.period} className={`tl-item reveal ${t.current ? 'is-current' : ''}`}>
-                  <div className="tl-marker" aria-hidden="true" />
-                  <div className="tl-period">
-                    {t.period}
-                    {t.current && <span className="tl-now">NOW</span>}
-                  </div>
-                  <div className="tl-body">
-                    <h3 className="tl-role">{t.role[lang]}</h3>
-                    <div className="tl-org">{t.organization[lang]}</div>
-                    <p className="tl-summary">{t.summary[lang]}</p>
-                    <div className="chips">
-                      {t.tags.map((tag) => (
-                        <span key={tag} className="chip chip-mono">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            <div className="subhead reveal">
-              <span className="eyebrow-index">—</span>
-              <h3>{ui.skillsTitle[lang]}</h3>
-            </div>
-            <div className="skills">
-              {siteData.skills.map((g) => (
-                <div key={g.category.en} className="skill-group reveal">
-                  <div className="skill-cat">{g.category[lang]}</div>
-                  <div className="chips">
-                    {g.items.map((s) => (
-                      <span key={s} className="chip">
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ───────── RESEARCH ───────── */}
-        <section id="research" className="section">
-          <div className="container">
-            <div className="section-head-row">
-              <SectionHead index="03" eyebrow={ui.researchEyebrow[lang]} title={ui.researchTitle[lang]} />
-              <div className="filters reveal" role="tablist" aria-label="Filter publications">
-                {pubFilters.map((f) => (
-                  <button
-                    key={f.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={pubFilter === f.key}
-                    className={`filter ${pubFilter === f.key ? 'is-active' : ''}`}
-                    onClick={() => setPubFilter(f.key)}
-                  >
-                    {f.label}
-                    <span className="filter-count">{f.count}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <ol className="pubs reveal">
-              {pubs.map((p) => (
-                <li key={p.id} className="pub">
-                  <div className="pub-year">{p.year}</div>
-                  <div className="pub-main">
-                    <div className="pub-tags">
-                      <span className={`tag ${p.role === 'first' ? 'tag-accent' : ''}`}>
-                        {p.role === 'first' ? ui.firstAuthor[lang] : ui.coAuthor[lang]}
-                      </span>
-                      <span className="tag tag-outline">
-                        {p.kind === 'journal' ? ui.journal[lang] : ui.conference[lang]}
-                      </span>
-                      <span className="pub-venue">{p.venue}</span>
-                    </div>
-                    <h3 className="pub-title">
-                      {p.url ? (
-                        <a href={p.url} target="_blank" rel="noreferrer" className="pub-link">
-                          {p.title[lang]}
-                          <ArrowUpRight size={15} className="pub-link-icon" />
-                        </a>
-                      ) : (
-                        p.title[lang]
-                      )}
-                    </h3>
-                    {p.note && <p className="pub-note">{p.note[lang]}</p>}
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            <div className="subhead reveal">
-              <span className="eyebrow-index">—</span>
-              <h3>{ui.reposTitle[lang]}</h3>
-            </div>
-            <div className="repos">
-              {siteData.repos.map((r) => (
-                <a key={r.id} href={r.url} target="_blank" rel="noreferrer" className="repo reveal">
-                  <div className="repo-head">
-                    <GitHubIcon size={16} />
-                    <span className="repo-owner">atokiwa-tech /</span>
-                    <ArrowUpRight size={15} className="repo-arrow" />
-                  </div>
-                  <div className="repo-name">{r.name}</div>
-                  <p className="repo-desc">{r.description[lang]}</p>
-                  <div className="repo-lang">
-                    <span className={`lang-dot lang-${r.language.split(' ')[0].toLowerCase()}`} />
-                    {r.language}
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ───────── WRITING ───────── */}
-        <section id="writing" className="section section-alt">
-          <div className="container">
-            <SectionHead index="04" eyebrow={ui.writingEyebrow[lang]} title={ui.writingTitle[lang]} />
-            <div className="posts">
-              {siteData.posts.map((p) => {
-                const inner = (
-                  <>
-                    <div className="post-meta">
-                      <span className="post-source">{p.source}</span>
-                      <span className="post-date">{p.date}</span>
-                    </div>
-                    <h3 className="post-title">{p.title[lang]}</h3>
-                    <p className="post-summary">{p.summary[lang]}</p>
-                    {p.url && (
-                      <span className="post-more">
-                        Read <ArrowUpRight size={14} />
-                      </span>
-                    )}
-                  </>
-                )
-                return p.url ? (
-                  <a key={p.id} href={p.url} target="_blank" rel="noreferrer" className="post post-link reveal">
-                    {inner}
-                  </a>
-                ) : (
-                  <article key={p.id} className="post reveal">
-                    {inner}
-                  </article>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ───────── CONTACT ───────── */}
-        <section id="contact" className="section contact">
-          <div className="container">
-            <div className="contact-card reveal">
-              <div className="contact-bg" aria-hidden="true" />
-              <div className="eyebrow eyebrow-light">
-                <span className="eyebrow-index">05</span>
-                <span className="eyebrow-line" aria-hidden="true" />
-                <span>{ui.contactEyebrow[lang]}</span>
-              </div>
-              <h2 className="contact-title">{ui.contactTitle[lang]}</h2>
-              <p className="contact-body">{ui.contactBody[lang]}</p>
-
-              <div className="contact-email">
-                <a href={`mailto:${profile.email}`} className="btn btn-light">
-                  <Mail size={16} />
-                  <span>{ui.sendEmail[lang]}</span>
-                </a>
-                <button type="button" className="email-chip" onClick={copyEmail}>
-                  <span className="email-text">{profile.email}</span>
-                  <span className="email-action">
-                    {copied ? <Check size={14} /> : <Copy size={14} />}
-                    {copied ? ui.copied[lang] : ui.copyEmail[lang]}
-                  </span>
-                </button>
-              </div>
-
-              <div className="contact-links">
-                {siteData.links.map((l) => (
-                  <a key={l.id} href={l.url} target="_blank" rel="noreferrer" className="contact-link">
-                    <span className="contact-link-icon">{socialIcon[l.id]}</span>
-                    <span className="contact-link-text">
-                      <span className="contact-link-label">{l.label}</span>
-                      <span className="contact-link-handle">{l.handle}</span>
-                    </span>
-                    <ArrowUpRight size={15} className="contact-link-arrow" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        <Contact lang={lang} />
       </main>
 
-      <footer className="footer">
-        <div className="container footer-inner">
-          <span>
-            © {CURRENT_YEAR} {profile.nameEn} · {profile.nameJa}
-          </span>
-          <a href="#top" className="footer-top">
-            <ArrowUp size={14} />
+      <footer className="site-footer">
+        <div className="wrap footer-row">
+          <p>
+            © 2026 <span lang="en" translate="no">{profile.nameEn}</span>
+          </p>
+          <a href="#top" className="text-link footer-top">
             {ui.backToTop[lang]}
           </a>
         </div>
       </footer>
-    </div>
+    </>
   )
 }
-
-export default App

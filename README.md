@@ -1,34 +1,45 @@
-# 常盤 晟 / Akira Tokiwa — Personal Portal
+# 常盤 晟 / Akira Tokiwa — portal
 
-Vite + React + TypeScript で構築した、日英切り替え対応の個人ポータルサイトです。`main` ブランチへ push すると GitHub Actions で自動ビルドされ、GitHub Pages に公開されます。
+Personal site for Akira Tokiwa: robotics engineer at GMO AIR, Ph.D. in physics (UTokyo / Kavli IPMU).
+Vite + React 19 + TypeScript, prerendered to static HTML for GitHub Pages.
 
-## コンテンツの編集方法
+- `/` — Japanese, `/en/` — English (both fully prerendered, with their own `<head>` metadata)
+- Hero: a point-light walker drawn into a star field (`src/components/PointLightWalker.tsx`)
+- The page prints as a CV; `public/cv-ja.pdf` and `public/cv-en.pdf` are generated from it
 
-プロフィール・経歴・論文・学会発表・リポジトリ・技術記事・公開アカウントはすべて以下の 1 ファイルにまとまっています。
+## Editing content
 
-- `src/data/siteData.ts`
+All copy lives in `src/data/siteData.ts` (each string has `ja` and `en`).
+After editing, rebuild the CVs and share image (see below) so they stay in sync.
 
-## ローカル開発
+## Commands
 
 ```bash
 npm install
-npm run dev
+npm run dev          # dev server (client-rendered)
+npm run build        # type-check + build + prerender dist/index.html and dist/en/index.html
+npx vite preview --port 4173   # serve dist/
+
+# with the preview server running:
+npm run check        # Playwright checks (uses the locally installed Chrome)
+npm run artifacts    # regenerate public/cv-ja.pdf, public/cv-en.pdf, public/og.png, then build again
 ```
 
-本番ビルドの確認:
+## Deploy
 
-```bash
-npm run build
-npm run preview
-```
+Push to `main` on `github.com/atokiwa-tech/atokiwa-tech.github.io`, and set
+**Settings → Pages → Source** to **GitHub Actions**. The workflow lints, audits dependencies,
+builds, prerenders, and deploys.
 
-## GitHub Pages への公開手順
+The canonical URL is `https://atokiwa-tech.github.io/` (set in `src/data/siteData.ts`,
+`scripts/prerender.mjs`, and `public/robots.txt`). Change all three if you use a custom domain.
 
-1. GitHub（`@atokiwa-tech`）で新しい公開リポジトリ **`atokiwa-tech.github.io`** を作成します（別名のリポジトリでも動作します）。
-2. このディレクトリを push します:
-   ```bash
-   git remote add origin https://github.com/atokiwa-tech/atokiwa-tech.github.io.git
-   git push -u origin main
-   ```
-3. GitHub リポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に変更します。
-4. Actions タブの `Deploy to GitHub Pages` が完了すると、`https://atokiwa-tech.github.io/` で公開されます。
+## Built with community Agent Skills
+
+| Skill | Source | Used for |
+|---|---|---|
+| frontend-design | anthropics/skills | design direction and anti-template critique |
+| web-design-guidelines, react-best-practices | vercel-labs/agent-skills | UI rules and React review |
+| accessibility, seo, performance, core-web-vitals, best-practices | addyosmani/web-quality-skills | audits and fixes |
+| webapp-testing | anthropics/skills | `scripts/check.mjs` |
+| pdf | anthropics/skills | CV generation and verification |
