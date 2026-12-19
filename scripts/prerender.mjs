@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
-const SITE = 'https://atokiwa-tech.github.io/'
+const SITE = 'https://akira-tokiwa.github.io/'
 const MODIFIED = new Date().toISOString().slice(0, 10)
 const { render } = await import(pathToFileURL('dist-ssr/entry-server.js').href)
 const template = readFileSync('dist/index.html', 'utf8')

@@ -28,11 +28,11 @@ npm run artifacts    # regenerate public/cv-ja.pdf, public/cv-en.pdf, public/og.
 
 ## Deploy
 
-Push to `main` on `github.com/atokiwa-tech/atokiwa-tech.github.io`, and set
+Push to `main` on `github.com/akira-tokiwa/akira-tokiwa.github.io`, and set
 **Settings → Pages → Source** to **GitHub Actions**. The workflow lints, audits dependencies,
 builds, prerenders, and deploys.
 
-The canonical URL is `https://atokiwa-tech.github.io/` (set in `src/data/siteData.ts`,
+The canonical URL is `https://akira-tokiwa.github.io/` (set in `src/data/siteData.ts`,
 `scripts/prerender.mjs`, and `public/robots.txt`). Change all three if you use a custom domain.
 
 ## Built with community Agent Skills

@@ -68,7 +68,7 @@ function cspSafeMujoco(): Plugin {
   }
 }
 
-// Served from the root of https://atokiwa-tech.github.io/
+// Served from the root of https://akira-tokiwa.github.io/
 // (override via VITE_BASE_PATH='/<repo>/' for subpath staging).
 export default defineConfig({
   base: process.env.VITE_BASE_PATH || '/',

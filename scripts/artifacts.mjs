@@ -23,7 +23,7 @@ for (const lang of ['ja', 'en']) {
     headerTemplate: '<span></span>',
     footerTemplate:
       '<div style="width:100%;font-size:8px;color:#666;padding:0 16mm;display:flex;justify-content:space-between;font-family:sans-serif">' +
-      '<span>Akira Tokiwa — atokiwa-tech.github.io</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+      '<span>Akira Tokiwa — akira-tokiwa.github.io</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
     margin: { top: '14mm', bottom: '16mm', left: '0', right: '0' },
   })
   console.log(`wrote public/cv-${lang}.pdf`)

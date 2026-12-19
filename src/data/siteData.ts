@@ -51,7 +51,7 @@ export interface SocialLink {
   url: string
 }
 
-export const SITE_URL = 'https://atokiwa-tech.github.io/'
+export const SITE_URL = 'https://akira-tokiwa.github.io/'
 
 export const profile = {
   nameJa: '常盤 晟',
