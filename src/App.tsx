@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Header } from './components/Header'
 import {
   ArrowUpRight,
@@ -16,6 +16,8 @@ import {
   ZennIcon,
 } from './components/Icons'
 import { PointLightWalker } from './components/PointLightWalker'
+import type { MujocoG1Handle } from './components/MujocoG1Viewer'
+import type { GaitMode } from './data/g1Simulation'
 import {
   about,
   type Field,
@@ -52,6 +54,10 @@ const MONTH_FORMAT: Record<Lang, Intl.DateTimeFormat> = {
 const formatMonth = (month: string, lang: Lang) => MONTH_FORMAT[lang].format(new Date(`${month}-01T00:00:00Z`))
 
 const SITE_HOST = SITE_URL.replace(/^https:\/\//, '').replace(/\/$/, '')
+const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`
+
+const loadMujocoViewer = () => import('./components/MujocoG1Viewer')
+const LazyMujocoG1Viewer = lazy(loadMujocoViewer)
 
 /** External link that tells assistive tech it opens a new tab. */
 function ExternalLink({ href, lang, className, rel, children }: {
@@ -69,23 +75,106 @@ function ExternalLink({ href, lang, className, rel, children }: {
   )
 }
 
+const SIM_EVENT = 'simmodechange'
+const readSimMode = (): 'stars' | 'mujoco' =>
+  new URLSearchParams(window.location.search).get('sim') === 'mujoco' ? 'mujoco' : 'stars'
+const subscribeSimMode = (onChange: () => void) => {
+  window.addEventListener(SIM_EVENT, onChange)
+  window.addEventListener('popstate', onChange)
+  return () => {
+    window.removeEventListener(SIM_EVENT, onChange)
+    window.removeEventListener('popstate', onChange)
+  }
+}
+
 function HeroFigure({ lang }: { lang: Lang }) {
+  const mode = useSyncExternalStore(subscribeSimMode, readSimMode, () => 'stars' as const)
   const [showBones, setShowBones] = useState(false)
+  const [gait, setGait] = useState<GaitMode>('walk')
   const [paused, setPaused] = useState(false)
+  const simRef = useRef<MujocoG1Handle>(null)
+
+  const switchMode = (next: 'stars' | 'mujoco') => {
+    setPaused(false)
+    const url = new URL(window.location.href)
+    if (next === 'mujoco') url.searchParams.set('sim', 'mujoco')
+    else url.searchParams.delete('sim')
+    window.history.replaceState(null, '', url)
+    window.dispatchEvent(new Event(SIM_EVENT))
+  }
+
   return (
     <figure className="plate">
-      <div className="plate-frame">
-        <PointLightWalker showBones={showBones} paused={paused} label={ui.figure.alt[lang]} />
-      </div>
-      <div className="plate-bar">
-        <p className="plate-caption">{ui.figure.caption[lang]}</p>
-        <div className="plate-controls">
-          <button type="button" className="plate-btn" aria-pressed={showBones} onClick={() => setShowBones((v) => !v)}>
-            <span className="plate-check" aria-hidden="true">
-              {showBones && <Check size={12} />}
-            </span>
-            {ui.figure.showBones[lang]}
+      <div className="plate-head">
+        <div className="lang-switch plate-mode" role="group" aria-label="Simulation view">
+          <button type="button" aria-pressed={mode === 'stars'} onClick={() => switchMode('stars')}>
+            {ui.figure.modeStars[lang]}
           </button>
+          <button
+            type="button"
+            aria-pressed={mode === 'mujoco'}
+            onMouseEnter={() => void loadMujocoViewer()}
+            onFocus={() => void loadMujocoViewer()}
+            onClick={() => switchMode('mujoco')}
+          >
+            {ui.figure.modeMujoco[lang]}
+          </button>
+        </div>
+      </div>
+
+      <div className="plate-frame">
+        {mode === 'stars' ? (
+          <PointLightWalker showBones={showBones} paused={paused} label={ui.figure.alt[lang]} />
+        ) : (
+          <Suspense
+            fallback={
+              <div className="mujoco-overlay" role="status">
+                {ui.figure.loadingMujoco[lang]}
+              </div>
+            }
+          >
+            <LazyMujocoG1Viewer
+              gait={gait}
+              paused={paused}
+              label={ui.figure.mujocoAlt[lang]}
+              loadingText={ui.figure.loadingMujoco[lang]}
+              errorText={ui.figure.mujocoError[lang]}
+              controlRef={simRef}
+            />
+          </Suspense>
+        )}
+      </div>
+
+      <div className="plate-bar">
+        <p className="plate-caption">
+          {mode === 'stars' ? ui.figure.caption[lang] : ui.figure.mujocoCaption[lang]}
+        </p>
+        <div className="plate-controls">
+          {mode === 'stars' ? (
+            <button type="button" className="plate-btn" aria-pressed={showBones} onClick={() => setShowBones((v) => !v)}>
+              <span className="plate-check" aria-hidden="true">
+                {showBones && <Check size={12} />}
+              </span>
+              {ui.figure.showBones[lang]}
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="plate-btn"
+                aria-pressed={gait === 'walk'}
+                onClick={() => setGait((g) => (g === 'walk' ? 'stand' : 'walk'))}
+              >
+                {gait === 'walk' ? ui.figure.gaitWalk[lang] : ui.figure.gaitStand[lang]}
+              </button>
+              <button type="button" className="plate-btn plate-btn-signal" onClick={() => simRef.current?.pushTorso()}>
+                {ui.figure.pushTorso[lang]}
+              </button>
+              <button type="button" className="plate-btn" onClick={() => simRef.current?.reset()}>
+                {ui.figure.resetSim[lang]}
+              </button>
+            </>
+          )}
           <button
             type="button"
             className="plate-btn motion-only"
@@ -305,7 +394,7 @@ export function App({ lang }: { lang: Lang }) {
                   <Mail size={16} />
                   {ui.emailMe[lang]}
                 </a>
-                <a className="button button-line" href={`/cv-${lang}.pdf`} download={`Akira_Tokiwa_CV_${lang.toUpperCase()}.pdf`}>
+                <a className="button button-line" href={`${BASE}cv-${lang}.pdf`} download={`Akira_Tokiwa_CV_${lang.toUpperCase()}.pdf`}>
                   <Download size={16} />
                   {ui.downloadCv[lang]}
                 </a>

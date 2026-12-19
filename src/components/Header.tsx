@@ -3,7 +3,8 @@ import { Close, Menu, Moon, Sun } from './Icons'
 import { type Lang, profile, ui } from '../data/siteData'
 
 const NAV_IDS = ['about', 'work', 'research', 'writing', 'contact'] as const
-const LANG_PATH: Record<Lang, string> = { ja: '/', en: '/en/' }
+const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`
+const LANG_PATH: Record<Lang, string> = { ja: BASE, en: `${BASE}en/` }
 
 function storeTheme(theme: 'light' | 'dark') {
   try {

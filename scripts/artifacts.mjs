@@ -44,7 +44,7 @@ for (const lang of ['ja', 'en']) {
   await page.getByRole('button', { name: '骨格を表示' }).click()
   await page.addStyleTag({
     content: `
-      .site-header, .actions, .plate-controls, .plate-caption, .facts { display: none !important; }
+      .site-header, .actions, .plate-head, .plate-bar, .facts { display: none !important; }
       .hero { padding: 64px 0 0 !important; }
       .hero-grid { grid-template-columns: 1.1fr 0.9fr !important; align-items: start !important; }
       .plate-frame { aspect-ratio: auto !important; height: 502px; }

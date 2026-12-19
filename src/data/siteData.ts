@@ -58,29 +58,29 @@ export const profile = {
   nameEn: 'Akira Tokiwa',
   email: 'tokiwakiraft@gmail.com',
   positioning: {
-    ja: '物理学の博士号を持つロボティクスエンジニア。GMO AIR で、ヒューマノイドロボットに動きを教えています。',
-    en: 'Robotics engineer with a Ph.D. in physics. At GMO AIR, I teach humanoid robots how to move.',
+    ja: '物理学の博士号を持つロボティクスエンジニア。GMO\u00A0AIR で、ヒューマノイドロボットに動きを教えています。',
+    en: 'Robotics engineer with a Ph.D. in physics. At GMO\u00A0AIR, I teach humanoid robots how to move.',
   },
   facts: [
     {
       term: { ja: '所属', en: 'Now' },
       value: {
-        ja: 'GMOインターネットグループ グループ研究開発部門（GMO AIR）',
-        en: 'GMO Internet Group, Group R&D (GMO AIR)',
+        ja: 'GMOインターネットグループ グループ研究開発本部 AI研究開発室 / GMO\u00A0AIR',
+        en: 'GMO Internet Group, Group R&D Division, AI R&D Office / GMO\u00A0AIR',
       },
     },
     {
       term: { ja: '研究', en: 'Focus' },
       value: {
-        ja: 'ヒューマノイドの全身制御、強化学習、VLA、loco-manipulation',
-        en: 'Humanoid whole-body control, RL, VLA models, loco-manipulation',
+        ja: 'ヒューマノイド全身制御（Unitree\u00A0G1）、強化学習、VLA、loco-manipulation',
+        en: 'Humanoid whole-body control (Unitree\u00A0G1), RL, VLA models, loco-manipulation',
       },
     },
     {
       term: { ja: '学位', en: 'Degree' },
       value: {
-        ja: '理学博士（物理学）東京大学 / Kavli IPMU',
-        en: 'Ph.D. in Physics, The University of Tokyo / Kavli IPMU',
+        ja: '理学博士（物理学）東京大学 / Kavli\u00A0IPMU',
+        en: 'Ph.D. in Physics, The University of Tokyo / Kavli\u00A0IPMU',
       },
     },
     {
@@ -93,34 +93,34 @@ export const profile = {
 export const about = {
   paragraphs: {
     ja: [
-      '2020年から2025年まで、東京大学大学院 理学系研究科 物理学専攻とカブリ数物連携宇宙研究機構（Kavli IPMU）で計算宇宙物理学を研究しました。データ駆動型発見センターにも所属し、すばる望遠鏡 Hyper Suprime-Cam の観測データから矮小銀河の固有運動を測ったり、弱重力レンズの宇宙論シミュレーションで有限ボックスの影響を調べたりしてきました。',
-      '現在は GMO インターネットグループの研究開発部門 GMO AIR で、Unitree G1 などのヒューマノイドロボットに自然で頑健な動きを学習させています。シミュレーションが現実をどこまで正しく表すかを問い続けてきた経験は、sim-to-real やセンサ配置の定量評価にそのまま活きています。',
+      '2020年から2025年まで、東京大学大学院 理学系研究科 物理学専攻とカブリ数物連携宇宙研究機構（Kavli\u00A0IPMU）で計算宇宙物理学を研究しました。データ駆動型発見センターにも所属し、すばる望遠鏡 Hyper Suprime-Cam の観測データから矮小銀河の固有運動を測ったり、弱重力レンズの宇宙論シミュレーションで有限ボックスの影響を調べたりしてきました。',
+      '現在は GMO インターネットグループのグループ研究開発本部 AI研究開発室（GMO\u00A0AIR）で、Unitree\u00A0G1 などのヒューマノイドロボットに自然で頑健な動きを学習させています。シミュレーションが現実をどこまで正しく表すかを問い続けてきた経験は、sim-to-real やセンサ配置の定量評価にそのまま活きています。',
     ],
     en: [
-      'From 2020 to 2025 I studied computational astrophysics at the Department of Physics, The University of Tokyo, and the Kavli Institute for the Physics and Mathematics of the Universe (Kavli IPMU), including its Center for Data-Driven Discovery. I measured the proper motion of a dwarf galaxy from Subaru Hyper Suprime-Cam data and studied finite-box effects in weak-lensing simulations.',
-      'Now at GMO AIR, the R&D division of GMO Internet Group, I train humanoid robots such as the Unitree G1 to move naturally and robustly. Years of asking how faithfully a simulation represents reality carry straight over to sim-to-real transfer and to quantitative sensor-placement studies.',
+      'From 2020 to 2025 I studied computational astrophysics at the Department of Physics, The University of Tokyo, and the Kavli Institute for the Physics and Mathematics of the Universe (Kavli\u00A0IPMU), including its Center for Data-Driven Discovery. I measured the proper motion of a dwarf galaxy from Subaru Hyper Suprime-Cam data and studied finite-box effects in weak-lensing simulations.',
+      'Now at GMO\u00A0AIR (AI R&D Office, Group R&D Division, GMO Internet Group), I train humanoid robots such as the Unitree\u00A0G1 to move naturally and robustly. Years of asking how faithfully a simulation represents reality carry straight over to sim-to-real transfer and to quantitative sensor-placement studies.',
     ],
   },
   skills: [
     {
       area: { ja: 'ロボティクス', en: 'Robotics' },
       items: {
-        ja: 'ヒューマノイド全身制御、強化学習、Vision-Language-Action、loco-manipulation、テキストからのモーション生成（Kimodo）、SMP によるモーション学習、カメラ配置の評価',
-        en: 'Humanoid whole-body control, reinforcement learning, Vision-Language-Action models, loco-manipulation, text-to-motion (Kimodo), motion learning with SMP, camera-placement evaluation',
+        ja: 'ヒューマノイド全身制御（Unitree\u00A0G1）、強化学習・全身動作追従（BlinkMimic / MacMimic）、Score-Matching Motion Priors（SMP）、テキストからのモーション生成（NVIDIA Kimodo）、Vision-Language-Action（SmolVLA）、loco-manipulation、カメラ配置の定量評価',
+        en: 'Humanoid whole-body control (Unitree\u00A0G1), reinforcement learning & motion tracking (BlinkMimic / MacMimic), Score-Matching Motion Priors (SMP), text-to-motion diffusion (NVIDIA Kimodo), Vision-Language-Action (SmolVLA), loco-manipulation, quantitative camera-placement evaluation',
       },
     },
     {
       area: { ja: '科学計算', en: 'Science' },
       items: {
-        ja: '宇宙論シミュレーション、弱重力レンズ、超サンプル共分散、アストロメトリ、大規模観測データ解析、統計的推論',
-        en: 'Cosmological simulation, weak gravitational lensing, super-sample covariance, astrometry, large survey data analysis, statistical inference',
+        ja: '宇宙論シミュレーション、弱重力レンズ、超サンプル共分散（SSC）、アストロメトリ、大規模観測データ解析（すばる HSC）、統計的推論',
+        en: 'Cosmological simulation, weak gravitational lensing, super-sample covariance (SSC), astrometry, large survey data analysis (Subaru HSC), statistical inference',
       },
     },
     {
-      area: { ja: '道具', en: 'Tools' },
+      area: { ja: '技術・基盤', en: 'Stack' },
       items: {
-        ja: 'Python、Jupyter、LaTeX、Git / GitHub',
-        en: 'Python, Jupyter, LaTeX, Git / GitHub',
+        ja: 'Python、PyTorch、MuJoCo（C / Python / WASM）、Isaac\u00A0Lab / Isaac\u00A0Sim、Three.js / WebAssembly、TypeScript、uv、Jupyter、LaTeX、Git / GitHub',
+        en: 'Python, PyTorch, MuJoCo (C / Python / WASM), Isaac\u00A0Lab / Isaac\u00A0Sim, Three.js / WebAssembly, TypeScript, uv, Jupyter, LaTeX, Git / GitHub',
       },
     },
   ],
@@ -131,12 +131,12 @@ export const timeline: TimelineItem[] = [
     start: '2025',
     role: { ja: 'エンジニア', en: 'Engineer' },
     organization: {
-      ja: 'GMOインターネットグループ株式会社 グループ研究開発部門（GMO AIR）',
-      en: 'GMO Internet Group, Inc. — Group R&D (GMO AIR)',
+      ja: 'GMOインターネットグループ株式会社 グループ研究開発本部 AI研究開発室 / GMO\u00A0AIR',
+      en: 'GMO Internet Group, Inc. — Group R&D Division, AI R&D Office / GMO\u00A0AIR',
     },
     summary: {
-      ja: 'Unitree G1 を中心としたヒューマノイドの全身制御、強化学習、VLA、loco-manipulation の研究開発。カメラ配置がタスク成功率に与える影響を JSAI2026 で筆頭発表。公式ブログで技術記事を執筆。',
-      en: 'R&D on whole-body control, reinforcement learning, VLA models, and loco-manipulation for humanoids, centred on the Unitree G1. First-author talk at JSAI 2026 on how camera placement affects task success. Writes for the official engineering blog.',
+      ja: 'Unitree\u00A0G1 を中心としたヒューマノイドの全身制御、強化学習（SMP・全身動作追従）、テキスト→モーション生成（Kimodo）、VLA モデル（SmolVLA）、loco-manipulation の研究開発。VLA におけるカメラ配置の定量評価を JSAI\u00A02026 で筆頭発表。',
+      en: 'R&D on whole-body control, reinforcement learning (SMP, motion tracking), text-to-motion generation (Kimodo), VLA models (SmolVLA), and loco-manipulation for humanoids centred on the Unitree\u00A0G1. First-author talk at JSAI\u00A02026 on camera placement for VLA models.',
     },
   },
   {
@@ -144,8 +144,8 @@ export const timeline: TimelineItem[] = [
     end: '2025',
     role: { ja: '博士課程、理学博士（物理学）', en: 'Ph.D. in Physics' },
     organization: {
-      ja: '東京大学大学院 理学系研究科 物理学専攻 / Kavli IPMU（データ駆動型発見センター）',
-      en: 'The University of Tokyo, Department of Physics / Kavli IPMU (Center for Data-Driven Discovery)',
+      ja: '東京大学大学院 理学系研究科 物理学専攻 / Kavli\u00A0IPMU（データ駆動型発見センター）',
+      en: 'The University of Tokyo, Department of Physics / Kavli\u00A0IPMU (Center for Data-Driven Discovery)',
     },
     summary: {
       ja: '理論・計算宇宙物理学。すばる HSC データによるろくぶんぎ座矮小楕円銀河の構造と固有運動の測定（MNRAS 筆頭）、弱重力レンズにおけるシミュレーションボックスサイズと超サンプル効果の研究（JCAP 筆頭）。',
@@ -280,43 +280,57 @@ export const repos: Repo[] = [
 
 export const posts: Post[] = [
   {
-    id: 'kimodo',
-    month: '2026-12',
-    source: 'GMO AIR Blog',
+    id: 'macmimic',
+    month: '2026-11',
+    source: 'Zenn',
     title: {
-      ja: 'Kimodo入門: NVIDIA製テキストtoモーションの生成AIをUnitree G1モデルで動かしてみた',
-      en: 'Getting started with Kimodo: running NVIDIA’s text-to-motion model on Unitree G1',
+      ja: 'MacMimic 解説：G1 の全身動作追従の学習を MacBook で約 22 分にした BlinkMimic の移植',
+      en: 'MacMimic: porting BlinkMimic to train Unitree\u00A0G1 whole-body motion tracking on a MacBook in ~22 minutes',
     },
     summary: {
-      ja: 'NVIDIA のテキスト→モーション拡散モデル Kimodo を Unitree G1 モデルで動かす環境構築と、プロンプト・制約条件の調整によるモーション生成の検証。',
-      en: 'Setting up NVIDIA’s Kimodo text-to-motion diffusion model on the Unitree G1 and tuning prompts and constraints for clean humanoid motion.',
+      ja: 'ヒューマノイド Unitree\u00A0G1 の全身モーショントラッキング強化学習基盤 BlinkMimic を Apple Silicon 向けに移植し、高速学習を実現した解説記事。',
+      en: 'Porting the BlinkMimic whole-body motion-tracking RL pipeline to Apple Silicon so Unitree\u00A0G1 policies train locally in ~22 minutes (in Japanese).',
     },
-    url: 'https://ai-robotics.gmo/blog/article/?id=kimodo-beginner',
+    url: 'https://zenn.dev/atokiwa/articles/f0f9dc6d4930ee',
   },
   {
     id: 'smp-g1',
     month: '2026-07',
-    source: 'GMO AIR Blog',
+    source: 'GMO\u00A0AIR Blog',
     title: {
-      ja: 'SMPでUnitree G1に自然な動きを学習させる — Score-Matching Motion Priorsの再現検証',
-      en: 'Teaching natural motion to the Unitree G1 with SMP (Score-Matching Motion Priors)',
+      ja: 'Unitree\u00A0G1が転倒から平均1.1秒で立ち上がる — 自然な動きを学習する「SMP」を再現',
+      en: 'Unitree\u00A0G1 stands up from falls in 1.1\u00A0s on average — reproducing Score-Matching Motion Priors (SMP)',
     },
     summary: {
-      ja: 'Score-Matching Motion Priors（SMP）を用いて、Unitree G1 に自然な歩行や転倒からの起立動作を学習させるシミュレーション再現検証。',
-      en: 'Reproducing Score-Matching Motion Priors (SMP) in simulation to train natural walking and get-up behaviors on the Unitree G1.',
+      ja: 'Score-Matching Motion Priors（SMP）を再現検証し、Unitree\u00A0G1 に自然な歩行や転倒からの高速起立動作を獲得させた技術記事。',
+      en: 'Reproducing Score-Matching Motion Priors (SMP) in simulation so the Unitree\u00A0G1 learns natural locomotion and rapid 1.1\u00A0s fall recovery.',
     },
     url: 'https://ai-robotics.gmo/blog/article/?id=smp_unitree_g1',
   },
   {
-    id: 'zenn',
-    source: 'Zenn',
+    id: 'kimodo',
+    month: '2026-06',
+    source: 'GMO\u00A0AIR Blog',
     title: {
-      ja: 'Zenn の技術記事一覧（a.tokiwa | 常盤晟）',
-      en: 'Technical articles on Zenn (a.tokiwa)',
+      ja: 'NVIDIA Kimodo入門 — インストールから文章を使ったUnitree\u00A0G1のモーション生成まで',
+      en: 'Getting started with NVIDIA Kimodo — text-to-motion generation on the Unitree\u00A0G1',
     },
     summary: {
-      ja: 'MacMimic による全身動作追従、Apple Vision Pro / GEAR-SONIC での Unitree G1 VR テレオペ実機検証、Kimodo など。',
-      en: 'Whole-body motion tracking (MacMimic), Unitree G1 VR teleoperation with Apple Vision Pro & GEAR-SONIC, Kimodo, and more (in Japanese).',
+      ja: 'NVIDIA のテキスト→モーション拡散モデル Kimodo の環境構築（uv）から、2D ルート制御や全身制約を用いた G1 モーション生成ノウハウまでを解説。',
+      en: 'From uv environment setup to prompt tuning, 2D root trajectories, and full-body constraints for generating clean Unitree\u00A0G1 motion with Kimodo.',
+    },
+    url: 'https://ai-robotics.gmo/blog/article/?id=kimodo-beginner',
+  },
+  {
+    id: 'zenn-all',
+    source: 'Zenn',
+    title: {
+      ja: 'Zenn の全記事一覧（a.tokiwa | 常盤晟）',
+      en: 'All articles on Zenn (a.tokiwa)',
+    },
+    summary: {
+      ja: 'ヒューマノイド全身制御・Physical AI に関する個人技術記事一覧。',
+      en: 'Full archive of personal technical articles on humanoid control and Physical AI (in Japanese).',
     },
     url: 'https://zenn.dev/atokiwa?tab=articles',
   },
@@ -352,10 +366,26 @@ export const ui = {
       ja: 'ポイントライト表示。関節に置いた 15 個の点だけで、人は「歩くヒト」を読み取ります。星の位置を測ってきた目で、いまはロボットの動きを見ています。',
       en: 'A point-light display. Fifteen dots on the joints are enough for us to see a person walking. I used to measure the positions of stars; now I study how robots move.',
     },
+    mujocoCaption: {
+      ja: 'ブラウザ上で動く MuJoCo\u00A0WASM 物理シミュレーション（500\u00A0Hz 剛体接触・50\u00A0Hz 全身バランス／歩行制御）。ドラッグで視点回転、「外力を加える」で外乱からの姿勢回復を試せます。',
+      en: 'Live MuJoCo\u00A0WASM physics in your browser (500\u00A0Hz rigid-body contact, 50\u00A0Hz whole-body balance & gait controller). Drag to orbit; press “Push torso” to test disturbance recovery.',
+    },
     alt: {
       ja: '星空の中で、15 個の光点が人の歩行動作を描くアニメーション',
       en: 'Animation of fifteen points of light in a star field moving as a walking person',
     },
+    mujocoAlt: {
+      ja: 'MuJoCo WebAssembly によるヒューマノイド G1 モデルのリアルタイム物理シミュレーション',
+      en: 'Real-time MuJoCo WebAssembly physics simulation of a G1-scale humanoid robot',
+    },
+    modeStars: { ja: '光点表示', en: 'Point-light' },
+    modeMujoco: { ja: 'MuJoCo\u00A03D', en: 'MuJoCo\u00A03D' },
+    loadingMujoco: { ja: 'MuJoCo\u00A0WASM を起動中…', en: 'Loading MuJoCo\u00A0WASM…' },
+    mujocoError: { ja: 'シミュレーションの起動に失敗しました。', en: 'Couldn’t start the physics engine.' },
+    gaitWalk: { ja: '歩行', en: 'Walk' },
+    gaitStand: { ja: '静止バランス', en: 'Balance' },
+    pushTorso: { ja: '外力を加える', en: 'Push torso' },
+    resetSim: { ja: 'リセット', en: 'Reset' },
     showBones: { ja: '骨格を表示', en: 'Show skeleton' },
     pause: { ja: '一時停止', en: 'Pause' },
     play: { ja: '再生', en: 'Play' },

@@ -49,6 +49,21 @@ async function open(opts, url = base) {
   await page.waitForTimeout(300)
   await page.locator('.plate').screenshot({ path: join(out, 'plate-bones.png') })
 
+  // Live MuJoCo WASM 3D mode + Push torso disturbance recovery
+  await page.getByRole('button', { name: /MuJoCo/ }).click()
+  check(page.url().includes('sim=mujoco'), 'MuJoCo mode reflected in URL (?sim=mujoco)')
+  await page.locator('.mujoco-hud').waitFor({ state: 'visible', timeout: 15000 })
+  await page.waitForTimeout(600)
+  await page.getByRole('button', { name: '外力を加える' }).click()
+  await page.waitForTimeout(40) // capture while the 136 ms force vector arrow is active
+  await page.locator('.plate').screenshot({ path: join(out, 'plate-mujoco.png') })
+  await page.waitForTimeout(700)
+  const hudText = (await page.locator('.mujoco-hud').textContent()) ?? ''
+  const comMatch = hudText.match(/CoM\s+([\d.]+)\s+m/)
+  const comZ = comMatch ? Number.parseFloat(comMatch[1]) : 0
+  check(comZ > 0.5, `MuJoCo G1 recovers balance after push (${hudText})`)
+  check(errors.length === 0, `MuJoCo WASM ran under strict CSP without errors ${errors.join(' | ')}`)
+
   // Filter syncs to URL
   await page.getByRole('button', { name: /ロボティクス/ }).click()
   check(page.url().includes('field=robotics'), 'filter state reflected in URL')
@@ -76,6 +91,10 @@ async function open(opts, url = base) {
   const { context, page } = await open({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', locale: 'ja-JP' })
   check((await page.getAttribute('html', 'data-theme')) === 'dark', 'dark theme follows system preference')
   await page.screenshot({ path: join(out, 'desktop-dark.png') })
+  await page.getByRole('button', { name: /MuJoCo/ }).click()
+  await page.locator('.mujoco-hud').waitFor({ state: 'visible', timeout: 15000 })
+  await page.waitForTimeout(500)
+  await page.locator('.plate').screenshot({ path: join(out, 'plate-mujoco-dark.png') })
   await context.close()
 }
 
