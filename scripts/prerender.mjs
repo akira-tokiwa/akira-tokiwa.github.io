@@ -121,11 +121,11 @@ const inlineScripts = [...template.matchAll(/<script>([\s\S]*?)<\/script>/g)].ma
 const hashes = inlineScripts.map((s) => `'sha256-${createHash('sha256').update(s).digest('base64')}'`)
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'wasm-unsafe-eval' ${hashes.join(' ')}`,
+  `script-src 'self' ${hashes.join(' ')}`,
   "style-src 'self'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self' data:",
+  "connect-src 'self'",
   "base-uri 'self'",
   "form-action 'none'",
   "object-src 'none'",

@@ -39,8 +39,8 @@ jobs:
       - name: Build
         run: npm run build
 
-      # Regenerate CV PDFs + OG image from the fresh build and run Playwright E2E checks
-      - name: Regenerate CV PDFs and verify with Playwright
+      # Regenerate OG image from the fresh build and run Playwright E2E checks
+      - name: Regenerate OG image and verify with Playwright
         run: |
           npx vite preview --port 4173 --strictPort &
           SERVER_PID=$!
@@ -49,7 +49,7 @@ jobs:
             sleep 0.5
           done
           node scripts/artifacts.mjs http://localhost:4173/
-          cp public/cv-ja.pdf public/cv-en.pdf public/og.png dist/
+          cp public/og.png dist/
           node scripts/check.mjs http://localhost:4173/ /tmp/shots
           kill $SERVER_PID || true
 

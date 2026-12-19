@@ -20,7 +20,10 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
       return (
         <main className="wrap">
           <p>
-            Akira Tokiwa — <a href="mailto:tokiwakiraft@gmail.com">tokiwakiraft@gmail.com</a>
+            Akira Tokiwa —{' '}
+            <a href="https://www.linkedin.com/in/akira-tokiwa" target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
           </p>
         </main>
       )

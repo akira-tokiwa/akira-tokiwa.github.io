@@ -56,7 +56,8 @@ export const SITE_URL = 'https://akira-tokiwa.github.io/'
 export const profile = {
   nameJa: '常盤 晟',
   nameEn: 'Akira Tokiwa',
-  email: 'tokiwakiraft@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/akira-tokiwa',
+  linkedinHandle: 'linkedin.com/in/akira-tokiwa',
   positioning: {
     ja: '物理学の博士号を持つロボティクスエンジニア。GMO\u00A0AIR で、ヒューマノイドロボットに動きを教えています。',
     en: 'Robotics engineer with a Ph.D. in physics. At GMO\u00A0AIR, I teach humanoid robots how to move.',
@@ -359,33 +360,16 @@ export const ui = {
     contact: { ja: '連絡先', en: 'Contact' },
   },
   skip: { ja: '本文へ移動', en: 'Skip to content' },
-  emailMe: { ja: 'メールを送る', en: 'Email me' },
-  downloadCv: { ja: 'CV をダウンロード（PDF）', en: 'Download CV (PDF)' },
+  contactLinkedin: { ja: 'LinkedIn で連絡する', en: 'Connect on LinkedIn' },
   figure: {
     caption: {
       ja: 'ポイントライト表示。関節に置いた 15 個の点だけで、人は「歩くヒト」を読み取ります。星の位置を測ってきた目で、いまはロボットの動きを見ています。',
       en: 'A point-light display. Fifteen dots on the joints are enough for us to see a person walking. I used to measure the positions of stars; now I study how robots move.',
     },
-    mujocoCaption: {
-      ja: 'ブラウザ上で動く MuJoCo\u00A0WASM 物理シミュレーション（500\u00A0Hz 剛体接触・50\u00A0Hz 全身バランス／歩行制御）。ドラッグで視点回転、「外力を加える」で外乱からの姿勢回復を試せます。',
-      en: 'Live MuJoCo\u00A0WASM physics in your browser (500\u00A0Hz rigid-body contact, 50\u00A0Hz whole-body balance & gait controller). Drag to orbit; press “Push torso” to test disturbance recovery.',
-    },
     alt: {
       ja: '星空の中で、15 個の光点が人の歩行動作を描くアニメーション',
       en: 'Animation of fifteen points of light in a star field moving as a walking person',
     },
-    mujocoAlt: {
-      ja: 'MuJoCo WebAssembly によるヒューマノイド G1 モデルのリアルタイム物理シミュレーション',
-      en: 'Real-time MuJoCo WebAssembly physics simulation of a G1-scale humanoid robot',
-    },
-    modeStars: { ja: '光点表示', en: 'Point-light' },
-    modeMujoco: { ja: 'MuJoCo\u00A03D', en: 'MuJoCo\u00A03D' },
-    loadingMujoco: { ja: 'MuJoCo\u00A0WASM を起動中…', en: 'Loading MuJoCo\u00A0WASM…' },
-    mujocoError: { ja: 'シミュレーションの起動に失敗しました。', en: 'Couldn’t start the physics engine.' },
-    gaitWalk: { ja: '歩行', en: 'Walk' },
-    gaitStand: { ja: '静止バランス', en: 'Balance' },
-    pushTorso: { ja: '外力を加える', en: 'Push torso' },
-    resetSim: { ja: 'リセット', en: 'Reset' },
     showBones: { ja: '骨格を表示', en: 'Show skeleton' },
     pause: { ja: '一時停止', en: 'Pause' },
     play: { ja: '再生', en: 'Play' },
@@ -411,11 +395,9 @@ export const ui = {
   ongoing: { ja: '随時更新', en: 'Ongoing' },
   contactTitle: { ja: '連絡先', en: 'Contact' },
   contactBody: {
-    ja: 'ロボティクスや AI の研究開発、共同研究、登壇や執筆のご相談はメールでどうぞ。',
-    en: 'For robotics and AI R&D, research collaborations, talks, or writing, email is the best way to reach me.',
+    ja: 'ロボティクスや AI の研究開発、共同研究、登壇や執筆のご相談は LinkedIn からどうぞ。',
+    en: 'For robotics and AI R&D, research collaborations, talks, or writing, LinkedIn is the best way to reach me.',
   },
-  copy: { ja: 'アドレスをコピー', en: 'Copy address' },
-  copied: { ja: 'コピーしました', en: 'Address copied' },
   elsewhere: { ja: 'その他のアカウント', en: 'Elsewhere' },
   backToTop: { ja: 'ページの先頭へ', en: 'Back to top' },
   theme: {
@@ -426,10 +408,6 @@ export const ui = {
   menu: { ja: 'メニュー', en: 'Menu' },
   mainNav: { ja: 'メイン', en: 'Main' },
   newTab: { ja: '（新しいタブで開きます）', en: ' (opens in a new tab)' },
-  copyFailed: {
-    ja: 'コピーできませんでした。アドレスを選択してコピーしてください。',
-    en: 'Couldn’t copy. Select the address and copy it manually.',
-  },
   darkMode: { ja: 'ダークモード', en: 'Dark mode' },
   animation: {
     pause: { ja: '歩行アニメーションを一時停止', en: 'Pause the walking animation' },

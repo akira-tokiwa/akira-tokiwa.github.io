@@ -441,49 +441,7 @@ html[lang='ja'] .hero-name {
   margin-top: 32px;
 }
 
-/* The plate: the one memorable element (Point-light walker <-> Live MuJoCo WASM G1) */
-.plate-head {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 8px;
-}
-
-.plate-mode button {
-  display: inline-grid;
-  place-items: center;
-  min-height: 32px;
-  padding: 0 11px;
-  border: 1px solid var(--rule);
-  background: transparent;
-  font-size: 12.5px;
-  color: var(--graphite);
-  transition: background-color 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out;
-}
-
-.plate-mode button:first-child {
-  border-radius: 6px 0 0 6px;
-}
-
-.plate-mode button:last-child {
-  border-left: 0;
-  border-radius: 0 6px 6px 0;
-}
-
-.plate-mode button:hover {
-  color: var(--ink);
-}
-
-.plate-mode button[aria-pressed='true'] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--plate);
-}
-
-.plate-mode button:focus-visible {
-  position: relative;
-  z-index: 1;
-}
-
+/* The plate: the one memorable element */
 .plate-frame {
   position: relative;
   aspect-ratio: 4 / 5;
@@ -522,47 +480,6 @@ html[lang='ja'] .hero-name {
   height: 100%;
 }
 
-.mujoco-stage,
-.mujoco-host {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.mujoco-canvas {
-  cursor: grab;
-  touch-action: none;
-}
-
-.mujoco-canvas:active {
-  cursor: grabbing;
-}
-
-.mujoco-hud {
-  position: absolute;
-  left: 14px;
-  bottom: 10px;
-  font-size: 11.5px;
-  font-variant-numeric: tabular-nums;
-  color: var(--graphite);
-  background: var(--plate);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  padding: 2px 8px;
-  pointer-events: none;
-}
-
-.mujoco-overlay {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  text-align: center;
-  font-size: 14px;
-  color: var(--graphite);
-}
-
 .plate-bar {
   display: flex;
   flex-wrap: wrap;
@@ -596,18 +513,6 @@ html[lang='ja'] .hero-name {
 .plate-btn:hover {
   border-color: var(--signal-ink);
   color: var(--signal-ink);
-}
-
-.plate-btn.plate-btn-signal {
-  border-color: var(--signal-ink);
-  color: var(--signal-ink);
-  font-weight: 700;
-}
-
-.plate-btn.plate-btn-signal:hover {
-  background: var(--signal-ink);
-  border-color: var(--signal-ink);
-  color: var(--plate);
 }
 
 .plate-check {
@@ -906,16 +811,16 @@ a.row-link:hover .post-title {
   font-size: 17px;
 }
 
-.contact-email {
-  margin: 28px 0 20px;
-  font-size: clamp(1.6rem, 5.2vw, 3.4rem);
+.contact-primary {
+  margin: 28px 0 8px;
+  font-size: clamp(1.35rem, 4vw, 2.75rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.25;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
-.contact-email a {
+.contact-primary a {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-decoration-color: var(--signal);
@@ -923,7 +828,7 @@ a.row-link:hover .post-title {
   transition: color 0.15s ease-out;
 }
 
-.contact-email a:hover {
+.contact-primary a:hover {
   color: var(--signal-ink);
 }
 
@@ -990,20 +895,6 @@ a.row-link:hover .post-title {
   padding-top: clamp(0px, 6vw, 72px);
 }
 
-/* Contact copy feedback */
-.copy-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-}
-
-.copy-status {
-  font-size: 14px;
-  color: var(--graphite);
-  min-height: 1.6em;
-}
-
 .footer-top {
   display: inline-flex;
   align-items: center;
@@ -1039,7 +930,6 @@ a.row-link:hover .post-title {
   }
 
   .lang-switch a,
-  .plate-mode button,
   .plate-btn,
   .filter {
     min-height: 44px;
@@ -1262,8 +1152,8 @@ a.row-link:hover .post-title {
     padding-block: 6pt;
   }
 
-  .contact-email {
-    font-size: 14pt;
+  .contact-primary {
+    font-size: 13pt;
     margin: 6pt 0;
   }
 
