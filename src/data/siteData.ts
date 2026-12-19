@@ -162,14 +162,18 @@ export const publications: Publication[] = [
     kind: 'talk',
     firstAuthor: true,
     title: {
-      ja: '固定カメラと手先カメラの配置がロボットのタスク成功率に与える影響の定量評価',
-      en: 'How fixed and wrist-camera placement affects robot task success: a quantitative evaluation',
+      ja: 'VLAモデルにおけるカメラ配置がタスク成功率に与える影響の定量的評価',
+      en: 'Quantitative evaluation of camera placement on task success rate in VLA models',
     },
-    venue: { ja: 'JSAI 2026（人工知能学会全国大会）', en: 'JSAI 2026 (Annual Conference of the Japanese Society for Artificial Intelligence)' },
+    venue: {
+      ja: 'JSAI 2026（人工知能学会全国大会 2G4-OS-47a-04）',
+      en: 'JSAI 2026 (Annual Conference of JSAI, 2G4-OS-47a-04)',
+    },
     note: {
-      ja: '「基盤モデル時代における Physical AI」セッション等',
-      en: 'Session on Physical AI in the era of foundation models',
+      ja: 'オーガナイズドセッション「基盤モデル時代における Physical AI」',
+      en: 'Organized session: Physical AI in the era of foundation models',
     },
+    url: 'https://pub.confit.atlas.jp/ja/event/jsai2026/session/HXcXqEcg',
   },
   {
     id: 'rsj-2026',
@@ -193,8 +197,8 @@ export const publications: Publication[] = [
       ja: 'Impact of simulation box size for weak lensing: replication and super-sample effects',
       en: 'Impact of simulation box size for weak lensing: replication and super-sample effects',
     },
-    venue: { ja: 'JCAP（arXiv:2511.20423）', en: 'JCAP (arXiv:2511.20423)' },
-    url: 'https://arxiv.org/abs/2511.20423',
+    venue: { ja: 'JCAP 2026(07) 023（arXiv:2511.20423）', en: 'JCAP 2026(07) 023 (arXiv:2511.20423)' },
+    url: 'https://iopscience.iop.org/article/10.1088/1475-7516/2026/07/023',
   },
   {
     id: 'pasj-2024',
@@ -230,7 +234,8 @@ export const publications: Publication[] = [
       ja: 'Study of structural parameters and systemic proper motion of Sextans dwarf spheroidal galaxy with Subaru Hyper Suprime-Cam data',
       en: 'Study of structural parameters and systemic proper motion of Sextans dwarf spheroidal galaxy with Subaru Hyper Suprime-Cam data',
     },
-    venue: { ja: 'MNRAS', en: 'MNRAS' },
+    venue: { ja: 'MNRAS 526(1), 1310', en: 'MNRAS 526(1), 1310' },
+    url: 'https://academic.oup.com/mnras/article/526/1/1310/7246077',
   },
 ]
 
@@ -279,39 +284,41 @@ export const posts: Post[] = [
     month: '2026-12',
     source: 'GMO AIR Blog',
     title: {
-      ja: '文章からロボットの動きを作るAI『Kimodo』。きれいに仕上げる',
-      en: 'Kimodo: generating clean robot motion from text',
+      ja: 'Kimodo入門: NVIDIA製テキストtoモーションの生成AIをUnitree G1モデルで動かしてみた',
+      en: 'Getting started with Kimodo: running NVIDIA’s text-to-motion model on Unitree G1',
     },
     summary: {
-      ja: 'テキストからモーションを生成する Kimodo の使い方と、実機で使える動きに仕上げるコツ。「Kimodo入門」「Kimodoで綺麗なモーションを作ろう」をもとに再構成。',
-      en: 'How to use Kimodo for text-to-motion and refine the output into motion a real robot can execute. Based on my earlier Kimodo articles.',
+      ja: 'NVIDIA のテキスト→モーション拡散モデル Kimodo を Unitree G1 モデルで動かす環境構築と、プロンプト・制約条件の調整によるモーション生成の検証。',
+      en: 'Setting up NVIDIA’s Kimodo text-to-motion diffusion model on the Unitree G1 and tuning prompts and constraints for clean humanoid motion.',
     },
+    url: 'https://ai-robotics.gmo/blog/article/?id=kimodo-beginner',
   },
   {
     id: 'smp-g1',
     month: '2026-07',
     source: 'GMO AIR Blog',
     title: {
-      ja: 'SMPでUnitree G1に自然な動きを学習させる',
-      en: 'Teaching natural motion to the Unitree G1 with SMP',
+      ja: 'SMPでUnitree G1に自然な動きを学習させる — Score-Matching Motion Priorsの再現検証',
+      en: 'Teaching natural motion to the Unitree G1 with SMP (Score-Matching Motion Priors)',
     },
     summary: {
-      ja: 'SMP を使って Unitree G1 に自然な全身動作を学習させた取り組み。',
-      en: 'Using SMP to train natural whole-body motion on the Unitree G1.',
+      ja: 'Score-Matching Motion Priors（SMP）を用いて、Unitree G1 に自然な歩行や転倒からの起立動作を学習させるシミュレーション再現検証。',
+      en: 'Reproducing Score-Matching Motion Priors (SMP) in simulation to train natural walking and get-up behaviors on the Unitree G1.',
     },
+    url: 'https://ai-robotics.gmo/blog/article/?id=smp_unitree_g1',
   },
   {
     id: 'zenn',
     source: 'Zenn',
     title: {
-      ja: 'Zenn の記事一覧',
-      en: 'Articles on Zenn',
+      ja: 'Zenn の技術記事一覧（a.tokiwa | 常盤晟）',
+      en: 'Technical articles on Zenn (a.tokiwa)',
     },
     summary: {
-      ja: 'ヒューマノイドと Physical AI に関する技術記事と検証メモ。',
-      en: 'Technical articles and notes on humanoids and Physical AI (in Japanese).',
+      ja: 'MacMimic による全身動作追従、Apple Vision Pro / GEAR-SONIC での Unitree G1 VR テレオペ実機検証、Kimodo など。',
+      en: 'Whole-body motion tracking (MacMimic), Unitree G1 VR teleoperation with Apple Vision Pro & GEAR-SONIC, Kimodo, and more (in Japanese).',
     },
-    url: 'https://zenn.dev/atokiwa',
+    url: 'https://zenn.dev/atokiwa?tab=articles',
   },
 ]
 
@@ -319,7 +326,7 @@ export const links: SocialLink[] = [
   { id: 'github', label: 'GitHub', handle: 'atokiwa-tech', url: 'https://github.com/atokiwa-tech' },
   { id: 'linkedin', label: 'LinkedIn', handle: 'in/akira-tokiwa', url: 'https://www.linkedin.com/in/akira-tokiwa' },
   { id: 'x', label: 'X', handle: '@atokiwa_tech', url: 'https://x.com/atokiwa_tech' },
-  { id: 'zenn', label: 'Zenn', handle: 'atokiwa', url: 'https://zenn.dev/atokiwa' },
+  { id: 'zenn', label: 'Zenn', handle: 'atokiwa', url: 'https://zenn.dev/atokiwa?tab=articles' },
   { id: 'orcid', label: 'ORCID', handle: '0000-0002-1116-249X', url: 'https://orcid.org/0000-0002-1116-249X' },
   {
     id: 'scholar',
